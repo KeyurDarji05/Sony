@@ -159,21 +159,21 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
                 alt={slide.title}
                 className="w-full h-full object-cover transform scale-105 transition-transform duration-10000"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#142B45]/95 via-[#142B45]/82 to-black/55"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-[#1F2B16]/95 via-[#1F2B16]/82 to-black/55"></div>
             </div>
           ))}
 
           {/* Hero Content */}
           <div className="max-w-7xl mx-auto px-14 sm:px-16 lg:px-20 relative z-20 pt-20 pb-24 w-full">
             <div className="max-w-3xl space-y-6">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#A4D233]">
                 <Globe className="w-4 h-4 shrink-0" />
                 <span>Sultanate of Oman &amp; Middle East Export Division · Est. 2000</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight leading-[1.1] text-balance">
                 Conveyor Roller &amp; Idler Supplier for{' '}
-                <span className="text-[#E56A27]">Oman &amp; the Middle East</span>
+                <span className="text-[#A4D233]">Oman &amp; the Middle East</span>
               </h1>
 
               <p className="text-gray-200 text-base sm:text-lg max-w-2xl leading-relaxed font-medium">
@@ -183,7 +183,7 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <button
                   onClick={() => onOpenInquiry('Oman / Middle East Export Quotation')}
-                  className="bg-[#E56A27] hover:bg-[#d05d1f] text-white px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-xl transition-all flex items-center gap-2 whitespace-nowrap shrink-0"
+                  className="bg-[#588000] hover:bg-[#466600] text-white px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-xl transition-all flex items-center gap-2 whitespace-nowrap shrink-0"
                 >
                   <span>Request Oman Export Quote</span>
                   <ArrowRight className="w-5 h-5" />
@@ -199,7 +199,7 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
               {/* Current Slide Caption */}
               <div className="pt-4">
                 <div className="inline-flex items-center gap-3 bg-black/55 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15">
-                  <div className="text-xs font-bold text-[#E56A27] tabular-nums">
+                  <div className="text-xs font-bold text-[#A4D233] tabular-nums">
                     0{currentSlide + 1} / 0{OMAN_HERO_SLIDES.length}
                   </div>
                   <div className="h-4 w-px bg-white/25" aria-hidden="true"></div>
@@ -214,14 +214,14 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
           {/* Slider Arrows */}
           <button
             onClick={prevSlide}
-            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 bg-black/50 hover:bg-[#E56A27] text-white p-2.5 sm:p-3 rounded-full transition-all backdrop-blur-xs border border-white/20"
+            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 bg-black/50 hover:bg-[#588000] text-white p-2.5 sm:p-3 rounded-full transition-all backdrop-blur-xs border border-white/20"
             aria-label="Previous Slide"
           >
             <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
           <button
             onClick={nextSlide}
-            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 bg-black/50 hover:bg-[#E56A27] text-white p-2.5 sm:p-3 rounded-full transition-all backdrop-blur-xs border border-white/20"
+            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 bg-black/50 hover:bg-[#588000] text-white p-2.5 sm:p-3 rounded-full transition-all backdrop-blur-xs border border-white/20"
             aria-label="Next Slide"
           >
             <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -234,7 +234,7 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
                 key={dotIdx}
                 onClick={() => setCurrentSlide(dotIdx)}
                 className={`h-2 rounded-full transition-all ${
-                  dotIdx === currentSlide ? 'bg-[#E56A27] w-7' : 'bg-white/50 hover:bg-white w-2'
+                  dotIdx === currentSlide ? 'bg-[#588000] w-7' : 'bg-white/50 hover:bg-white w-2'
                 }`}
                 aria-label={`Go to slide ${dotIdx + 1}`}
               ></button>
@@ -252,9 +252,9 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
               {OMAN_HUBS_STRIP.map((hub, i) => (
                 <div
                   key={i}
-                  className="flex items-center justify-center gap-2 py-2 text-xs sm:text-sm font-extrabold tracking-wide text-[#142B45]/85 hover:text-[#142B45] transition-colors whitespace-nowrap"
+                  className="flex items-center justify-center gap-2 py-2 text-xs sm:text-sm font-extrabold tracking-wide text-[#1F2B16]/85 hover:text-[#1F2B16] transition-colors whitespace-nowrap"
                 >
-                  <MapPin className="w-4 h-4 text-[#E56A27] shrink-0" />
+                  <MapPin className="w-4 h-4 text-[#588000] shrink-0" />
                   <span>{hub}</span>
                 </div>
               ))}
@@ -270,10 +270,10 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
           <div className="bg-white rounded-3xl shadow-sm border border-gray-200 p-8 sm:p-12 lg:p-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-6 space-y-5">
-                <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+                <div className="text-xs font-bold uppercase tracking-widest text-[#588000]">
                   India-to-Oman Direct Manufacturer Advantage
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-black text-[#142B45] leading-tight text-balance">
+                <h2 className="text-3xl sm:text-4xl font-black text-[#1F2B16] leading-tight text-balance">
                   Engineered for Oman’s High-Temperature Quarries, Cement Plants &amp; Ports
                 </h2>
                 <p className="text-gray-600 text-base leading-relaxed">
@@ -285,14 +285,14 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <button
                     onClick={() => onOpenInquiry('CIF Oman Port Export Quotation')}
-                    className="bg-[#142B45] hover:bg-[#1a3859] text-white px-6 py-3 rounded-xl font-bold text-sm shadow-md transition-all flex items-center gap-2 whitespace-nowrap"
+                    className="bg-[#1F2B16] hover:bg-[#2C3D20] text-white px-6 py-3 rounded-xl font-bold text-sm shadow-md transition-all flex items-center gap-2 whitespace-nowrap"
                   >
                     <span>Get FOB / CIF Oman Pricing</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => setActiveTab('home')}
-                    className="bg-[#F3F5F7] hover:bg-gray-200 text-[#142B45] border border-gray-300 px-5 py-3 rounded-xl font-bold text-sm transition-all whitespace-nowrap"
+                    className="bg-[#F4F6F0] hover:bg-gray-200 text-[#1F2B16] border border-gray-300 px-5 py-3 rounded-xl font-bold text-sm transition-all whitespace-nowrap"
                   >
                     View India Homepage
                   </button>
@@ -300,26 +300,26 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
               </div>
 
               <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
-                <div className="bg-[#F3F5F7] p-6 rounded-2xl border border-gray-200 flex flex-col">
-                  <div className="w-12 h-12 bg-[#E56A27] text-white rounded-xl flex items-center justify-center mb-4 shadow">
+                <div className="bg-[#F4F6F0] p-6 rounded-2xl border border-gray-200 flex flex-col">
+                  <div className="w-12 h-12 bg-[#588000] text-white rounded-xl flex items-center justify-center mb-4 shadow">
                     <Sun className="w-6 h-6" />
                   </div>
-                  <h3 className="font-bold text-[#142B45] text-lg mb-1">Desert-Duty Sealing</h3>
+                  <h3 className="font-bold text-[#1F2B16] text-lg mb-1">Desert-Duty Sealing</h3>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     Multi-labyrinth dustproof bearing seals and high-temperature grease suited for Middle East desert quarries.
                   </p>
                 </div>
                 <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex flex-col">
-                  <div className="w-12 h-12 bg-[#142B45] text-white rounded-xl flex items-center justify-center mb-4 shadow">
+                  <div className="w-12 h-12 bg-[#1F2B16] text-white rounded-xl flex items-center justify-center mb-4 shadow">
                     <Ship className="w-6 h-6" />
                   </div>
-                  <h3 className="font-bold text-[#142B45] text-lg mb-1">Fast Sea Transit to Oman</h3>
+                  <h3 className="font-bold text-[#1F2B16] text-lg mb-1">Fast Sea Transit to Oman</h3>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     Short Arabian Sea shipping lane from Gujarat ports directly to Sohar, Muscat, Salalah &amp; Duqm.
                   </p>
                 </div>
-                <div className="bg-[#142B45] text-white p-6 rounded-2xl shadow-md flex flex-col">
-                  <div className="w-12 h-12 bg-[#E56A27] text-white rounded-xl flex items-center justify-center mb-4 shadow">
+                <div className="bg-[#1F2B16] text-white p-6 rounded-2xl shadow-md flex flex-col">
+                  <div className="w-12 h-12 bg-[#588000] text-white rounded-xl flex items-center justify-center mb-4 shadow">
                     <Wrench className="w-6 h-6" />
                   </div>
                   <h3 className="font-bold text-white text-lg mb-1">Custom EPC Drawings</h3>
@@ -327,11 +327,11 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
                     Precision rollers, frames and pulleys custom-built to Oman EPC contractor drawings and ISO/IS dimensions.
                   </p>
                 </div>
-                <div className="bg-[#F3F5F7] p-6 rounded-2xl border border-gray-200 flex flex-col">
-                  <div className="w-12 h-12 bg-[#E56A27] text-white rounded-xl flex items-center justify-center mb-4 shadow">
+                <div className="bg-[#F4F6F0] p-6 rounded-2xl border border-gray-200 flex flex-col">
+                  <div className="w-12 h-12 bg-[#588000] text-white rounded-xl flex items-center justify-center mb-4 shadow">
                     <Package className="w-6 h-6" />
                   </div>
-                  <h3 className="font-bold text-[#142B45] text-lg mb-1">Seaworthy Export Packing</h3>
+                  <h3 className="font-bold text-[#1F2B16] text-lg mb-1">Seaworthy Export Packing</h3>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     Anti-corrosive coating, fumigated wooden crates/pallets, and full export documentation for smooth customs clearance.
                   </p>
@@ -344,10 +344,10 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
         {/* Export Product Range for Oman — Exact 5 Categories & Sub-products */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#588000]">
               Oman &amp; GCC Export Catalog
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#142B45] text-balance">
+            <h2 className="text-3xl sm:text-4xl font-black text-[#1F2B16] text-balance">
               Conveyor Rollers, Frames, Pulleys, Gears &amp; Spares Supplied to Oman
             </h2>
             <p className="text-gray-600 text-sm sm:text-base">
@@ -379,12 +379,12 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
                       alt={`${category.name} Supplier in Oman`}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#142B45]/80 via-transparent to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1F2B16]/80 via-transparent to-transparent"></div>
                     <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between">
                       <h3 className="text-2xl font-black text-white tracking-tight">
                         {category.name}
                       </h3>
-                      <span className="text-xs font-bold text-[#E56A27] bg-black/55 backdrop-blur-xs px-2.5 py-1 rounded-md tabular-nums">
+                      <span className="text-xs font-bold text-[#A4D233] bg-black/60 backdrop-blur-xs px-2.5 py-1 rounded-md tabular-nums">
                         {subProducts.length} {subProducts.length === 1 ? 'Type' : 'Types'}
                       </span>
                     </div>
@@ -402,9 +402,9 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
                           <li key={prod.id}>
                             <button
                               onClick={() => onSelectProductCategory(category.id)}
-                              className="w-full text-left flex items-center gap-2 text-xs font-semibold text-[#142B45] hover:text-[#E56A27] transition-colors py-0.5"
+                              className="w-full text-left flex items-center gap-2 text-xs font-semibold text-[#1F2B16] hover:text-[#588000] transition-colors py-0.5"
                             >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#E56A27] shrink-0" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#588000] shrink-0" />
                               <span>{prod.name}</span>
                             </button>
                           </li>
@@ -415,14 +415,14 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
                     <div className="pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
                       <button
                         onClick={() => onSelectProductCategory(category.id)}
-                        className="text-xs font-bold text-[#142B45] hover:text-[#E56A27] flex items-center gap-1 whitespace-nowrap"
+                        className="text-xs font-bold text-[#1F2B16] hover:text-[#588000] flex items-center gap-1 whitespace-nowrap"
                       >
                         <span>Explore {category.name}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                       <button
                         onClick={() => onOpenInquiry(`Oman Export Inquiry: ${category.name}`)}
-                        className="bg-[#E56A27] hover:bg-[#d05d1f] text-white px-4 py-2 rounded-lg text-xs font-bold shadow transition-all whitespace-nowrap"
+                        className="bg-[#588000] hover:bg-[#466600] text-white px-4 py-2 rounded-lg text-xs font-bold shadow transition-all whitespace-nowrap"
                       >
                         Oman Quote
                       </button>
@@ -438,10 +438,10 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
         <section className="bg-white py-20 border-y border-gray-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="text-center max-w-3xl mx-auto space-y-3">
-              <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#588000]">
                 Oman Industrial Applications
               </div>
-              <h2 className="text-3xl sm:text-4xl font-black text-[#142B45] text-balance">
+              <h2 className="text-3xl sm:text-4xl font-black text-[#1F2B16] text-balance">
                 Trusted Conveyor Components for Oman’s Core Industries
               </h2>
               <p className="text-gray-600 text-sm sm:text-base">
@@ -453,7 +453,7 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
               {OMAN_INDUSTRIES.map((ind) => (
                 <div
                   key={ind.id}
-                  className="bg-[#F3F5F7] rounded-2xl overflow-hidden shadow-sm border border-gray-200 flex flex-col group"
+                  className="bg-[#F4F6F0] rounded-2xl overflow-hidden shadow-sm border border-gray-200 flex flex-col group"
                 >
                   <div className="h-44 overflow-hidden relative">
                     <img
@@ -461,7 +461,7 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
                       alt={ind.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#142B45]/85 via-black/20 to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1F2B16]/85 via-black/20 to-transparent"></div>
                     <h3 className="absolute bottom-3 left-4 right-4 text-white font-bold text-base leading-tight">
                       {ind.name}
                     </h3>
@@ -473,9 +473,9 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
                         {ind.applications.map((app, aIdx) => (
                           <li
                             key={aIdx}
-                            className="flex items-center gap-1.5 text-[11px] font-semibold text-[#142B45]"
+                            className="flex items-center gap-1.5 text-[11px] font-semibold text-[#1F2B16]"
                           >
-                            <CheckCircle2 className="w-3 h-3 text-[#E56A27] shrink-0" />
+                            <CheckCircle2 className="w-3 h-3 text-[#588000] shrink-0" />
                             <span>{app}</span>
                           </li>
                         ))}
@@ -483,7 +483,7 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
                     </div>
                     <button
                       onClick={() => onOpenInquiry(`Oman Quote: ${ind.name}`)}
-                      className="text-xs font-bold text-[#E56A27] hover:underline flex items-center gap-1"
+                      className="text-xs font-bold text-[#588000] hover:underline flex items-center gap-1"
                     >
                       <span>Request Oman Pricing</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -494,9 +494,9 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
             </div>
 
             {/* 12 Oman Industrial Cities & GCC Delivery Coverage — 4x3 balanced grid */}
-            <div className="bg-[#F3F5F7] rounded-2xl p-6 sm:p-8 border border-gray-200 space-y-5">
+            <div className="bg-[#F4F6F0] rounded-2xl p-6 sm:p-8 border border-gray-200 space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <h3 className="text-lg font-black text-[#142B45]">
+                <h3 className="text-lg font-black text-[#1F2B16]">
                   Oman Industrial Cities, Ports &amp; GCC Regions Served
                 </h3>
                 <span className="text-xs font-semibold text-gray-500">
@@ -508,10 +508,10 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
                   <button
                     key={zIdx}
                     onClick={() => onOpenInquiry(`Conveyor Supply for ${zone}`)}
-                    className="bg-white hover:border-[#E56A27] border border-gray-200 rounded-xl px-4 py-3 text-left flex items-center gap-2.5 transition-all group"
+                    className="bg-white hover:border-[#588000] border border-gray-200 rounded-xl px-4 py-3 text-left flex items-center gap-2.5 transition-all group"
                   >
-                    <MapPin className="w-4 h-4 text-[#E56A27] shrink-0" />
-                    <span className="text-xs sm:text-sm font-semibold text-[#142B45] group-hover:text-[#E56A27] transition-colors">
+                    <MapPin className="w-4 h-4 text-[#588000] shrink-0" />
+                    <span className="text-xs sm:text-sm font-semibold text-[#1F2B16] group-hover:text-[#588000] transition-colors">
                       {zone}
                     </span>
                   </button>
@@ -525,10 +525,10 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-3xl shadow-sm border border-gray-200 p-8 sm:p-12 space-y-8">
             <div className="max-w-3xl space-y-2">
-              <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#588000]">
                 Seamless Export Workflow
               </div>
-              <h2 className="text-3xl font-black text-[#142B45]">
+              <h2 className="text-3xl font-black text-[#1F2B16]">
                 How We Supply Industrial Buyers in Oman
               </h2>
             </div>
@@ -564,17 +564,17 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
                 return (
                   <div
                     key={item.step}
-                    className="bg-[#F3F5F7] rounded-2xl p-6 border border-gray-200 space-y-3"
+                    className="bg-[#F4F6F0] rounded-2xl p-6 border border-gray-200 space-y-3"
                   >
                     <div className="flex items-center justify-between">
-                      <div className="w-10 h-10 bg-[#142B45] text-white rounded-xl flex items-center justify-center">
-                        <Icon className="w-5 h-5 text-[#E56A27]" />
+                      <div className="w-10 h-10 bg-[#1F2B16] text-white rounded-xl flex items-center justify-center">
+                        <Icon className="w-5 h-5 text-[#A4D233]" />
                       </div>
-                      <span className="text-sm font-black text-[#E56A27] tabular-nums">
+                      <span className="text-sm font-black text-[#588000] tabular-nums">
                         {item.step}
                       </span>
                     </div>
-                    <h3 className="font-bold text-[#142B45] text-base">{item.title}</h3>
+                    <h3 className="font-bold text-[#1F2B16] text-base">{item.title}</h3>
                     <p className="text-xs text-gray-600 leading-relaxed">{item.desc}</p>
                   </div>
                 );
@@ -585,11 +585,11 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
 
         {/* Oman Export Quotation CTA */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#142B45] rounded-3xl p-8 sm:p-12 lg:p-16 text-white relative overflow-hidden shadow-2xl">
-            <div className="absolute right-0 top-0 bottom-0 w-1/2 opacity-10 bg-[radial-gradient(#E56A27_1.5px,transparent_1.5px)] [background-size:20px_20px]"></div>
+          <div className="bg-[#1F2B16] rounded-3xl p-8 sm:p-12 lg:p-16 text-white relative overflow-hidden shadow-2xl">
+            <div className="absolute right-0 top-0 bottom-0 w-1/2 opacity-15 bg-[radial-gradient(#A4D233_1.5px,transparent_1.5px)] [background-size:20px_20px]"></div>
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8 space-y-5">
-                <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+                <div className="text-xs font-bold uppercase tracking-widest text-[#A4D233]">
                   Oman &amp; Middle East Export Desk
                 </div>
                 <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight text-balance">
@@ -601,16 +601,16 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
                 <div className="flex flex-wrap items-center gap-6 pt-1 text-sm font-semibold">
                   <a
                     href="tel:+919426406311"
-                    className="flex items-center gap-2 text-white hover:text-[#E56A27] transition-colors"
+                    className="flex items-center gap-2 text-white hover:text-[#A4D233] transition-colors"
                   >
-                    <Phone className="w-4 h-4 text-[#E56A27]" />
+                    <Phone className="w-4 h-4 text-[#A4D233]" />
                     <span>+91 94264 06311 (WhatsApp &amp; Export Desk)</span>
                   </a>
                   <a
                     href="mailto:sonyengineers11@gmail.com"
-                    className="flex items-center gap-2 text-white hover:text-[#E56A27] transition-colors"
+                    className="flex items-center gap-2 text-white hover:text-[#A4D233] transition-colors"
                   >
-                    <Mail className="w-4 h-4 text-[#E56A27]" />
+                    <Mail className="w-4 h-4 text-[#A4D233]" />
                     <span>sonyengineers11@gmail.com</span>
                   </a>
                 </div>
@@ -619,7 +619,7 @@ export const OmanHomeView: React.FC<OmanHomeViewProps> = ({
               <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
                 <button
                   onClick={() => onOpenInquiry('Oman / Middle East Export Quotation')}
-                  className="bg-[#E56A27] hover:bg-[#d05d1f] text-white px-7 py-4 rounded-xl font-bold text-base shadow-lg transition-all flex items-center justify-center gap-2 whitespace-nowrap"
+                  className="bg-[#588000] hover:bg-[#466600] text-white px-7 py-4 rounded-xl font-bold text-base shadow-lg transition-all flex items-center justify-center gap-2 whitespace-nowrap"
                 >
                   <span>Request Oman Quote</span>
                   <ArrowRight className="w-5 h-5" />

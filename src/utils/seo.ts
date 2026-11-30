@@ -6,10 +6,11 @@ import {
   SelectedLocation,
 } from '../types';
 import { PRODUCT_CATEGORIES } from '../data/productsData';
-import { getStateBySlug, getCityBySlug } from '../data/indiaLocationsData';
+import { INDIA_STATE_COVERAGE, getStateBySlug, getCityBySlug } from '../data/indiaLocationsData';
 import {
   EXPORT_REGIONS,
   getExportMarket,
+  getExportMarketByAnySlug,
   getMarketsByRegion,
   UAE_EMIRATES,
 } from '../data/internationalLocationsData';
@@ -97,19 +98,19 @@ export function getLocationPath(location: SelectedLocation): string {
 
 export function getExportPath(target: SelectedExportTarget): string {
   if (target.emirateSlug) {
-    return `/export/uae/${target.emirateSlug}`;
+    return `/${target.emirateSlug}`;
   }
-  if (target.regionSlug === 'uae-emirates') {
-    return '/export/uae';
+  if (target.regionSlug === 'uae-emirates' && !target.countrySlug) {
+    return '/uae';
   }
   if (target.regionSlug && target.countrySlug) {
     if (target.regionSlug === 'middle-east' && target.countrySlug === 'oman') {
       return '/oman';
     }
-    return `/export/${target.regionSlug}/${target.countrySlug}`;
+    return `/${target.countrySlug}`;
   }
   if (target.regionSlug) {
-    return `/export/${target.regionSlug}`;
+    return `/${target.regionSlug}`;
   }
   return '/export';
 }
@@ -164,7 +165,7 @@ export function getExportSEOConfig(target: SelectedExportTarget): PageSEOConfig 
       return {
         title: `Conveyor Roller & Idler Supplier in ${emirate.name}, UAE | Sony Engineers`,
         description: `Direct exporter of MS conveyor rollers, impact idlers, carrying frames, pulleys & crusher spares to ${emirate.name}, UAE. FOB India / CIF UAE Ports. Request a quote.`,
-        path: `/export/uae/${emirate.slug}`,
+        path: `/${emirate.slug}`,
         keywords: [
           `Conveyor Roller Supplier in ${emirate.name}`,
           `Conveyor Idler Manufacturer ${emirate.name} UAE`,
@@ -184,7 +185,7 @@ export function getExportSEOConfig(target: SelectedExportTarget): PageSEOConfig 
       return {
         title: `Conveyor Roller & Idler Exporter to ${market.name} | Sony Engineers`,
         description: `Manufacturer & exporter of MS conveyor rollers, impact idlers, carrying frames, pulleys, gears & spares to ${market.name} (${market.sectors.slice(0, 2).join(', ')}). Request export quote.`,
-        path: `/export/${market.regionId}/${market.slug}`,
+        path: `/${market.slug}`,
         keywords: [
           `Conveyor Roller Supplier in ${market.name}`,
           `Conveyor Roller Exporter to ${market.name}`,
@@ -231,25 +232,70 @@ export function getTabFromPath(pathname: string): ParsedRoute {
     return { tab: 'oman', category: 'all', location: null, exportTarget: null };
   }
 
-  if (clean === '/middle-east') {
-    return {
-      tab: 'export',
-      category: 'all',
-      location: null,
-      exportTarget: { regionSlug: 'middle-east' },
-    };
-  }
-
   if (clean === '/export') {
     return { tab: 'export', category: 'all', location: null, exportTarget: {} };
   }
 
+  // Check if clean path matches any international market slug directly under root (e.g. /qatar, /chile, /abu-dhabi)
+  const slugCandidate = clean.replace(/^\//, '').toLowerCase();
+  if (slugCandidate) {
+    const matchedMarket = getExportMarketByAnySlug(slugCandidate);
+    if (matchedMarket) {
+      if (matchedMarket.regionId === 'uae-emirates') {
+        return {
+          tab: 'export',
+          category: 'all',
+          location: null,
+          exportTarget: { regionSlug: 'uae-emirates', emirateSlug: matchedMarket.slug },
+        };
+      }
+      return {
+        tab: 'export',
+        category: 'all',
+        location: null,
+        exportTarget: { regionSlug: matchedMarket.regionId, countrySlug: matchedMarket.slug },
+      };
+    }
+
+    const validRegions: InternationalRegionId[] = ['tier-1', 'middle-east', 'africa', 'uae-emirates'];
+    if (validRegions.includes(slugCandidate as InternationalRegionId)) {
+      return {
+        tab: 'export',
+        category: 'all',
+        location: null,
+        exportTarget: { regionSlug: slugCandidate as InternationalRegionId },
+      };
+    }
+
+    // Also resolve direct short root slugs for Indian states and cities (e.g. /gujarat, /ahmedabad)
+    const directState = getStateBySlug(slugCandidate);
+    if (directState) {
+      return {
+        tab: 'location',
+        category: 'all',
+        location: { stateSlug: directState.id },
+        exportTarget: null,
+      };
+    }
+    for (const st of INDIA_STATE_COVERAGE) {
+      const matchedCity = st.cities.find((c) => c.slug === slugCandidate);
+      if (matchedCity) {
+        return {
+          tab: 'location',
+          category: 'all',
+          location: { stateSlug: st.id, citySlug: matchedCity.slug },
+          exportTarget: null,
+        };
+      }
+    }
+  }
+
+  // Also support legacy /export/... paths gracefully
   if (clean.startsWith('/export/')) {
     const parts = clean.split('/').filter(Boolean); // ['export', seg1, seg2?]
     const seg1 = parts[1];
     const seg2 = parts[2];
 
-    // UAE hub & 7 Emirates routes: /export/uae and /export/uae/:emirateSlug
     if (seg1 === 'uae' || seg1 === 'uae-emirates') {
       if (seg2 && getExportMarket('uae-emirates', seg2)) {
         return {
@@ -475,8 +521,7 @@ function updateRegionalJsonLd(
               '@type': 'BreadcrumbList',
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Global Export', item: `${window.location.origin}/export` },
-                { '@type': 'ListItem', position: 2, name: 'UAE (All 7 Emirates)', item: `${window.location.origin}/export/uae` },
-                { '@type': 'ListItem', position: 3, name: emirate.name, item: `${window.location.origin}/export/uae/${emirate.slug}` },
+                { '@type': 'ListItem', position: 2, name: emirate.name, item: `${window.location.origin}/${emirate.slug}` },
               ],
             },
           ],
@@ -488,7 +533,6 @@ function updateRegionalJsonLd(
     if (exportTarget.regionSlug && exportTarget.countrySlug) {
       const market = getExportMarket(exportTarget.regionSlug, exportTarget.countrySlug);
       if (market) {
-        const regionMeta = EXPORT_REGIONS[market.regionId];
         script.textContent = JSON.stringify({
           '@context': 'https://schema.org',
           '@graph': [
@@ -506,8 +550,7 @@ function updateRegionalJsonLd(
               '@type': 'BreadcrumbList',
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Global Export', item: `${window.location.origin}/export` },
-                { '@type': 'ListItem', position: 2, name: regionMeta.shortName, item: `${window.location.origin}${getExportPath({ regionSlug: market.regionId })}` },
-                { '@type': 'ListItem', position: 3, name: market.name, item: `${window.location.origin}${getExportPath(exportTarget)}` },
+                { '@type': 'ListItem', position: 2, name: market.name, item: `${window.location.origin}/${market.slug}` },
               ],
             },
           ],

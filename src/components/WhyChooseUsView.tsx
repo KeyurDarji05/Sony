@@ -45,9 +45,9 @@ export const WhyChooseUsView: React.FC<WhyChooseUsViewProps> = ({ setActiveTab, 
     <div className="space-y-16 pb-16">
       
       {/* Header */}
-      <section className="bg-[#142B45] text-white py-16">
+      <section className="bg-[#1F2B16] text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 bg-[#E56A27]/20 text-[#E56A27] px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 bg-[#A4D233]/15 text-[#A4D233] px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
             Why Sony Engineers
           </div>
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight">Quality Is Our Commitment. Reliability Is Our Promise.</h1>
@@ -67,11 +67,11 @@ export const WhyChooseUsView: React.FC<WhyChooseUsViewProps> = ({ setActiveTab, 
                 key={idx}
                 className="bg-white p-8 rounded-3xl shadow-md border border-gray-200 hover:shadow-xl transition-all duration-300 space-y-4 group"
               >
-                <div className="w-14 h-14 bg-[#142B45] group-hover:bg-[#E56A27] text-white rounded-2xl flex items-center justify-center transition-colors shadow-md">
+                <div className="w-14 h-14 bg-[#1F2B16] group-hover:bg-[#588000] text-white rounded-2xl flex items-center justify-center transition-colors shadow-md">
                   <Icon className="w-7 h-7" />
                 </div>
-                <div className="text-xs font-bold text-[#E56A27]">0{idx + 1} / STRENGTH</div>
-                <h3 className="text-xl font-bold text-[#142B45]">{pillar.title}</h3>
+                <div className="text-xs font-bold text-[#588000]">0{idx + 1} / STRENGTH</div>
+                <h3 className="text-xl font-bold text-[#1F2B16]">{pillar.title}</h3>
                 <p className="text-gray-600 text-sm leading-relaxed">{pillar.desc}</p>
               </div>
             );
@@ -83,13 +83,13 @@ export const WhyChooseUsView: React.FC<WhyChooseUsViewProps> = ({ setActiveTab, 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-3xl shadow-xl border border-gray-100 p-8 sm:p-12">
           <div className="text-center max-w-2xl mx-auto space-y-3 mb-10">
-            <h2 className="text-3xl font-black text-[#142B45]">Our Manufacturing Capacities</h2>
+            <h2 className="text-3xl font-black text-[#1F2B16]">Our Manufacturing Capacities</h2>
             <p className="text-gray-600 text-sm">Robust production output based on established facility benchmarks.</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#142B45] text-white text-sm">
+                <tr className="bg-[#1F2B16] text-white text-sm">
                   <th className="p-4 rounded-l-xl">Product Category</th>
                   <th className="p-4">Annual Production Capacity</th>
                   <th className="p-4 rounded-r-xl">Quality Standards</th>
@@ -97,17 +97,17 @@ export const WhyChooseUsView: React.FC<WhyChooseUsViewProps> = ({ setActiveTab, 
               </thead>
               <tbody className="divide-y divide-gray-200 text-sm">
                 <tr className="hover:bg-gray-50">
-                  <td className="p-4 font-bold text-[#142B45]">Conveyor Rollers (Carrying, Impact, Return)</td>
+                  <td className="p-4 font-bold text-[#1F2B16]">Conveyor Rollers (Carrying, Impact, Return)</td>
                   <td className="p-4 text-gray-700">300+ Units</td>
                   <td className="p-4 text-gray-600">Precision balanced & sealed bearings</td>
                 </tr>
                 <tr className="hover:bg-gray-50">
-                  <td className="p-4 font-bold text-[#142B45]">Conveyor Frames (Carrying & Impact Idler Sets)</td>
+                  <td className="p-4 font-bold text-[#1F2B16]">Conveyor Frames (Carrying & Impact Idler Sets)</td>
                   <td className="p-4 text-gray-700">150+ Units</td>
                   <td className="p-4 text-gray-600">Rigid MS structural steel fabrication</td>
                 </tr>
                 <tr className="hover:bg-gray-50">
-                  <td className="p-4 font-bold text-[#142B45]">Conveyor Pulleys (Head, Tail & Snub)</td>
+                  <td className="p-4 font-bold text-[#1F2B16]">Conveyor Pulleys (Head, Tail & Snub)</td>
                   <td className="p-4 text-gray-700">3+ Units</td>
                   <td className="p-4 text-gray-600">Dynamic balancing & rubber lagging</td>
                 </tr>
@@ -122,7 +122,7 @@ export const WhyChooseUsView: React.FC<WhyChooseUsViewProps> = ({ setActiveTab, 
 
       {/* CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="bg-[#142B45] text-white p-12 rounded-3xl space-y-6 shadow-xl">
+        <div className="bg-[#1F2B16] text-white p-12 rounded-3xl space-y-6 shadow-xl">
           <h2 className="text-3xl font-black">Experience the Sony Engineers Difference</h2>
           <p className="text-gray-300 max-w-xl mx-auto text-sm">
             Contact us today to discuss your industrial conveyor component requirements.
@@ -130,7 +130,7 @@ export const WhyChooseUsView: React.FC<WhyChooseUsViewProps> = ({ setActiveTab, 
           <div className="flex flex-wrap justify-center gap-4">
             <button
               onClick={onOpenInquiry}
-              className="bg-[#E56A27] hover:bg-[#d05d1f] text-white px-8 py-3.5 rounded-xl font-bold text-sm shadow-lg transition-all"
+              className="bg-[#588000] hover:bg-[#466600] text-white px-8 py-3.5 rounded-xl font-bold text-sm shadow-lg transition-all"
             >
               Send an Inquiry
             </button>

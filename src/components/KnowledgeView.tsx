@@ -33,9 +33,9 @@ export const KnowledgeView: React.FC<KnowledgeViewProps> = ({ onOpenInquiry }) =
   return (
     <div className="space-y-12 pb-20">
       {/* Header Banner */}
-      <section className="bg-[#142B45] text-white py-16">
+      <section className="bg-[#1F2B16] text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+          <div className="text-xs font-bold uppercase tracking-widest text-[#588000]">
             Engineering Resources · {KNOWLEDGE_ARTICLES.length} Technical Guides
           </div>
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-balance">
@@ -60,11 +60,11 @@ export const KnowledgeView: React.FC<KnowledgeViewProps> = ({ onOpenInquiry }) =
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 ${
                     isActive
-                      ? 'bg-[#142B45] text-white shadow-md'
+                      ? 'bg-[#1F2B16] text-white shadow-md'
                       : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#E56A27]' : 'text-gray-500'}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#A4D233]' : 'text-gray-500'}`} />
                   <span>{cat.label}</span>
                 </button>
               );
@@ -78,7 +78,7 @@ export const KnowledgeView: React.FC<KnowledgeViewProps> = ({ onOpenInquiry }) =
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search size charts, load capacity, bearings, HDPE vs MS..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#142B45] focus:outline-none text-sm text-gray-900 bg-gray-50/50"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#1F2B16] focus:outline-none text-sm text-gray-900 bg-gray-50/50"
             />
           </div>
         </div>
@@ -94,7 +94,7 @@ export const KnowledgeView: React.FC<KnowledgeViewProps> = ({ onOpenInquiry }) =
                 setSelectedCategory('All');
                 setSearchQuery('');
               }}
-              className="bg-[#142B45] text-white px-6 py-2.5 rounded-xl text-sm font-bold"
+              className="bg-[#1F2B16] text-white px-6 py-2.5 rounded-xl text-sm font-bold"
             >
               Show All {KNOWLEDGE_ARTICLES.length} Guides
             </button>
@@ -109,16 +109,16 @@ export const KnowledgeView: React.FC<KnowledgeViewProps> = ({ onOpenInquiry }) =
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-xs text-gray-500 font-semibold">
-                    <span className="text-[#E56A27]">{article.category}</span>
+                    <span className="text-[#588000]">{article.category}</span>
                     <span className="tabular-nums">Guide {String(idx + 1).padStart(2, '0')}</span>
                   </div>
-                  <h2 className="text-lg font-bold text-[#142B45] group-hover:text-[#E56A27] transition-colors leading-snug">
+                  <h2 className="text-lg font-bold text-[#1F2B16] group-hover:text-[#588000] transition-colors leading-snug">
                     {article.title}
                   </h2>
                   <p className="text-sm text-gray-600 leading-relaxed">{article.metaDescription}</p>
                 </div>
 
-                <div className="pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#142B45] group-hover:text-[#E56A27]">
+                <div className="pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#1F2B16] group-hover:text-[#588000]">
                   <span>Read Technical Summary</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </div>
@@ -130,7 +130,7 @@ export const KnowledgeView: React.FC<KnowledgeViewProps> = ({ onOpenInquiry }) =
 
       {/* Bottom Engineering CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#142B45] text-white rounded-3xl p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+        <div className="bg-[#1F2B16] text-white rounded-3xl p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
           <div className="space-y-2 text-center lg:text-left">
             <h2 className="text-2xl sm:text-3xl font-black">
               Need Custom Conveyor Roller Drawings or Sizing Help?
@@ -141,7 +141,7 @@ export const KnowledgeView: React.FC<KnowledgeViewProps> = ({ onOpenInquiry }) =
           </div>
           <button
             onClick={() => onOpenInquiry('Technical Consultation & Quotation')}
-            className="bg-[#E56A27] hover:bg-[#d05d1f] text-white px-7 py-3.5 rounded-xl font-bold text-sm shadow-lg whitespace-nowrap shrink-0 flex items-center gap-2"
+            className="bg-[#588000] hover:bg-[#466600] text-white px-7 py-3.5 rounded-xl font-bold text-sm shadow-lg whitespace-nowrap shrink-0 flex items-center gap-2"
           >
             <span>Request Engineering Quote</span>
             <ArrowRight className="w-4 h-4" />
@@ -153,9 +153,9 @@ export const KnowledgeView: React.FC<KnowledgeViewProps> = ({ onOpenInquiry }) =
       {activeArticle && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-fadeIn">
           <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-gray-100 max-h-[90vh] flex flex-col">
-            <div className="bg-[#142B45] text-white p-6 flex justify-between items-start gap-4">
+            <div className="bg-[#1F2B16] text-white p-6 flex justify-between items-start gap-4">
               <div className="space-y-1">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#E56A27]">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#A4D233]">
                   {activeArticle.category} · Sony Engineers Technical Guide
                 </div>
                 <h2 className="text-2xl font-black leading-snug">{activeArticle.title}</h2>
@@ -185,9 +185,9 @@ export const KnowledgeView: React.FC<KnowledgeViewProps> = ({ onOpenInquiry }) =
                   {activeArticle.keyPoints.map((point, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-3 bg-[#F3F5F7] p-3.5 rounded-xl border border-gray-200 text-sm text-gray-800"
+                      className="flex items-start gap-3 bg-[#F4F6F0] p-3.5 rounded-xl border border-gray-200 text-sm text-gray-800"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-[#E56A27] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#588000] shrink-0 mt-0.5" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -208,7 +208,7 @@ export const KnowledgeView: React.FC<KnowledgeViewProps> = ({ onOpenInquiry }) =
                   setActiveArticle(null);
                   onOpenInquiry(`Enquiry: ${topic}`);
                 }}
-                className="bg-[#E56A27] hover:bg-[#d05d1f] text-white px-6 py-2.5 rounded-xl font-bold text-xs shadow-md transition-all"
+                className="bg-[#588000] hover:bg-[#466600] text-white px-6 py-2.5 rounded-xl font-bold text-xs shadow-md transition-all"
               >
                 Request Quotation Based on This Guide
               </button>

@@ -132,15 +132,11 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F3F5F7] text-gray-900 flex flex-col font-sans selection:bg-[#E56A27] selection:text-white">
+    <div className="min-h-screen bg-[#F4F6F0] text-gray-900 flex flex-col font-sans selection:bg-[#588000] selection:text-white">
       {/* Navigation */}
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
-        selectedLocation={selectedLocation}
-        selectedExport={selectedExport}
-        onSelectLocation={handleSelectLocation}
-        onSelectExport={handleSelectExport}
         onSelectProductCategory={handleSelectProductCategory}
         onRequestQuote={() => handleOpenInquiry()}
       />

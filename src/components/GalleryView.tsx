@@ -16,9 +16,9 @@ export const GalleryView: React.FC = () => {
     <div className="space-y-12 pb-16">
       
       {/* Header */}
-      <section className="bg-[#142B45] text-white py-16">
+      <section className="bg-[#1F2B16] text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 bg-[#E56A27]/20 text-[#E56A27] px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 bg-[#A4D233]/15 text-[#A4D233] px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
             Visual Showcase
           </div>
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight">Our Manufacturing Gallery</h1>
@@ -37,7 +37,7 @@ export const GalleryView: React.FC = () => {
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                 selectedCategory === cat
-                  ? 'bg-[#142B45] text-white shadow-md'
+                  ? 'bg-[#1F2B16] text-white shadow-md'
                   : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
               }`}
             >
@@ -63,17 +63,17 @@ export const GalleryView: React.FC = () => {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <div className="bg-white/95 text-[#142B45] p-3 rounded-full shadow-lg transform scale-90 group-hover:scale-100 transition-transform">
+                  <div className="bg-white/95 text-[#1F2B16] p-3 rounded-full shadow-lg transform scale-90 group-hover:scale-100 transition-transform">
                     <ZoomIn className="w-6 h-6" />
                   </div>
                 </div>
-                <div className="absolute top-3 left-3 bg-[#142B45] text-white text-[11px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">
+                <div className="absolute top-3 left-3 bg-[#1F2B16] text-white text-[11px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">
                   {item.category}
                 </div>
               </div>
 
               <div className="p-6 space-y-2">
-                <h3 className="text-xl font-bold text-[#142B45] group-hover:text-[#E56A27] transition-colors">
+                <h3 className="text-xl font-bold text-[#1F2B16] group-hover:text-[#588000] transition-colors">
                   {item.title}
                 </h3>
                 <p className="text-gray-600 text-sm leading-relaxed">
@@ -103,7 +103,7 @@ export const GalleryView: React.FC = () => {
               />
             </div>
             <div className="p-6 space-y-2 bg-white">
-              <h3 className="text-2xl font-bold text-[#142B45]">{lightboxImage.title}</h3>
+              <h3 className="text-2xl font-bold text-[#1F2B16]">{lightboxImage.title}</h3>
               <p className="text-gray-600 text-sm">{lightboxImage.desc}</p>
             </div>
           </div>

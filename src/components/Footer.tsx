@@ -4,7 +4,7 @@ import { PRODUCT_CATEGORIES } from '../data/productsData';
 import { INDIA_STATE_COVERAGE } from '../data/indiaLocationsData';
 import { INTERNATIONAL_STATS } from '../data/internationalLocationsData';
 import { getExportPath } from '../utils/seo';
-import { Factory, Phone, Mail, MapPin, ArrowRight, ShieldCheck, Globe } from 'lucide-react';
+import { Phone, Mail, MapPin, ArrowRight, ShieldCheck, Globe } from 'lucide-react';
 
 interface FooterProps {
   setActiveTab: (tab: PageTab) => void;
@@ -45,32 +45,38 @@ export const Footer: React.FC<FooterProps> = ({
   ];
 
   return (
-    <footer className="bg-[#142B45] text-white pt-16 pb-8 border-t-4 border-[#E56A27]">
+    <footer className="bg-[#1F2B16] text-white pt-16 pb-8 border-t-4 border-[#588000]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
           
           {/* Col 1: Brand */}
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-[#E56A27] rounded-lg flex items-center justify-center text-white">
-                <Factory className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="text-xl font-black tracking-tight">SONY ENGINEERS</div>
-                <div className="text-[10px] tracking-widest text-[#E56A27] font-bold uppercase">Believe in Quality</div>
-              </div>
-            </div>
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNav('home');
+              }}
+              className="inline-flex items-center bg-white rounded-xl px-4 py-3 shadow-md hover:opacity-95 transition-opacity w-full max-w-[290px]"
+              aria-label="Sony Engineers Home"
+            >
+              <img
+                src="/assets/aistudio/Logo-2-e1729329160559-2048x470_9e569147.png"
+                alt="Sony Engineers – Believe in Quality"
+                className="w-full h-auto max-h-16 object-contain"
+              />
+            </a>
             <p className="text-gray-300 text-sm leading-relaxed">
               Established in 2000, Sony Engineers is a trusted manufacturer and exporter of heavy-duty industrial conveyor rollers, idlers, pulleys, conveyor frames, gears and spares.
             </p>
-            <div className="flex items-center gap-2 text-xs text-[#E56A27] font-semibold bg-white/5 p-2.5 rounded-lg border border-white/10 w-fit">
+            <div className="flex items-center gap-2 text-xs text-[#A4D233] font-semibold bg-white/5 p-2.5 rounded-lg border border-white/10 w-fit">
               <ShieldCheck className="w-4 h-4" /> ISO-Standard Quality Manufacturing
             </div>
           </div>
 
           {/* Col 2: Quick Links */}
           <div className="space-y-4">
-            <h3 className="text-lg font-bold text-white border-b border-[#E56A27] pb-2 w-fit">Quick Links</h3>
+            <h3 className="text-lg font-bold text-white border-b border-[#588000] pb-2 w-fit">Quick Links</h3>
             <ul className="space-y-2.5 text-sm">
               {[
                 { id: 'home', label: 'Home (India)' },
@@ -86,9 +92,9 @@ export const Footer: React.FC<FooterProps> = ({
                 <li key={link.id}>
                   <button
                     onClick={() => handleNav(link.id as PageTab)}
-                    className="text-gray-300 hover:text-[#E56A27] flex items-center gap-2 transition-colors"
+                    className="text-gray-300 hover:text-[#A4D233] flex items-center gap-2 transition-colors"
                   >
-                    <ArrowRight className="w-3.5 h-3.5 text-[#E56A27]" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#A4D233]" />
                     <span>{link.label}</span>
                   </button>
                 </li>
@@ -98,15 +104,15 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Col 3: Products */}
           <div className="space-y-4">
-            <h3 className="text-lg font-bold text-white border-b border-[#E56A27] pb-2 w-fit">Our Products</h3>
+            <h3 className="text-lg font-bold text-white border-b border-[#588000] pb-2 w-fit">Our Products</h3>
             <ul className="space-y-2.5 text-sm">
               {PRODUCT_CATEGORIES.map((cat) => (
                 <li key={cat.id}>
                   <button
                     onClick={() => handleCategoryNav(cat.id)}
-                    className="text-gray-300 hover:text-[#E56A27] flex items-center gap-2 text-left transition-colors"
+                    className="text-gray-300 hover:text-[#A4D233] flex items-center gap-2 text-left transition-colors"
                   >
-                    <ArrowRight className="w-3.5 h-3.5 text-[#E56A27] shrink-0" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#A4D233] shrink-0" />
                     <span>{cat.name}</span>
                   </button>
                 </li>
@@ -116,21 +122,21 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Col 4: Contact Info */}
           <div className="space-y-4">
-            <h3 className="text-lg font-bold text-white border-b border-[#E56A27] pb-2 w-fit">Head Office</h3>
+            <h3 className="text-lg font-bold text-white border-b border-[#588000] pb-2 w-fit">Head Office</h3>
             <div className="space-y-3 text-sm text-gray-300">
               <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-[#E56A27] shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-[#A4D233] shrink-0 mt-0.5" />
                 <span>Plot No. 131/C, Near Krimy Biscuit, Opp. Uma Marbles, GIDC, V.U. Nagar, Anand – 388121, Gujarat, India.</span>
               </div>
               <div className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-[#E56A27] shrink-0" />
-                <a href="tel:+919426406311" className="hover:text-[#E56A27] transition-colors font-semibold">
+                <Phone className="w-4 h-4 text-[#A4D233] shrink-0" />
+                <a href="tel:+919426406311" className="hover:text-[#A4D233] transition-colors font-semibold">
                   +91 94264 06311
                 </a>
               </div>
               <div className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-[#E56A27] shrink-0" />
-                <a href="mailto:sonyengineers11@gmail.com" className="hover:text-[#E56A27] transition-colors">
+                <Mail className="w-4 h-4 text-[#A4D233] shrink-0" />
+                <a href="mailto:sonyengineers11@gmail.com" className="hover:text-[#A4D233] transition-colors">
                   sonyengineers11@gmail.com
                 </a>
               </div>
@@ -138,7 +144,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="pt-2">
               <button
                 onClick={() => handleNav('inquiry')}
-                className="w-full bg-[#E56A27] hover:bg-[#d05d1f] text-white py-2.5 rounded-lg font-bold text-sm shadow-md transition-all text-center"
+                className="w-full bg-[#588000] hover:bg-[#466600] text-white py-2.5 rounded-lg font-bold text-sm shadow-md transition-all text-center"
               >
                 Request a Quote Now
               </button>
@@ -149,7 +155,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* India Location Clusters Bar (10 States · 57 Cities) */}
         <div className="py-7 border-b border-white/10 space-y-3">
-          <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+          <div className="text-xs font-bold uppercase tracking-widest text-[#A4D233]">
             India Location Clusters (10 States · 57 Cities)
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-2.5 text-xs">
@@ -161,9 +167,9 @@ export const Footer: React.FC<FooterProps> = ({
                   e.preventDefault();
                   onSelectLocation({ stateSlug: state.id });
                 }}
-                className="text-gray-300 hover:text-[#E56A27] transition-colors flex items-center gap-1.5"
+                className="text-gray-300 hover:text-[#A4D233] transition-colors flex items-center gap-1.5"
               >
-                <MapPin className="w-3 h-3 text-[#E56A27] shrink-0" />
+                <MapPin className="w-3 h-3 text-[#A4D233] shrink-0" />
                 <span className="truncate">{state.stateName} ({state.cities.length})</span>
               </a>
             ))}
@@ -173,9 +179,9 @@ export const Footer: React.FC<FooterProps> = ({
                 e.preventDefault();
                 handleNav('oman');
               }}
-              className="text-gray-300 hover:text-[#E56A27] transition-colors flex items-center gap-1.5 font-semibold"
+              className="text-gray-300 hover:text-[#A4D233] transition-colors flex items-center gap-1.5 font-semibold"
             >
-              <Globe className="w-3 h-3 text-[#E56A27] shrink-0" />
+              <Globe className="w-3 h-3 text-[#A4D233] shrink-0" />
               <span className="truncate">Oman Export Page</span>
             </a>
             <a
@@ -184,9 +190,9 @@ export const Footer: React.FC<FooterProps> = ({
                 e.preventDefault();
                 handleNav('home');
               }}
-              className="text-gray-300 hover:text-[#E56A27] transition-colors flex items-center gap-1.5 font-semibold"
+              className="text-gray-300 hover:text-[#A4D233] transition-colors flex items-center gap-1.5 font-semibold"
             >
-              <MapPin className="w-3 h-3 text-[#E56A27] shrink-0" />
+              <MapPin className="w-3 h-3 text-[#A4D233] shrink-0" />
               <span className="truncate">Pan-India Home</span>
             </a>
           </div>
@@ -195,7 +201,7 @@ export const Footer: React.FC<FooterProps> = ({
         {/* International Export SEO Markets Bar (Tier 1, Middle East, UAE 7 Emirates, Africa 54) */}
         <div className="py-7 border-b border-white/10 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#A4D233]">
               International Export SEO Markets ({INTERNATIONAL_STATS.totalCount} Countries &amp; Emirates)
             </div>
             <a
@@ -204,7 +210,7 @@ export const Footer: React.FC<FooterProps> = ({
                 e.preventDefault();
                 onSelectExport({});
               }}
-              className="text-xs font-bold text-gray-300 hover:text-[#E56A27] transition-colors"
+              className="text-xs font-bold text-gray-300 hover:text-[#A4D233] transition-colors"
             >
               Explore All Regions →
             </a>
@@ -218,9 +224,9 @@ export const Footer: React.FC<FooterProps> = ({
                   e.preventDefault();
                   onSelectExport(item.target);
                 }}
-                className="text-gray-300 hover:text-[#E56A27] transition-colors flex items-center gap-1.5"
+                className="text-gray-300 hover:text-[#A4D233] transition-colors flex items-center gap-1.5"
               >
-                <Globe className="w-3 h-3 text-[#E56A27] shrink-0" />
+                <Globe className="w-3 h-3 text-[#A4D233] shrink-0" />
                 <span className="truncate">{item.label}</span>
               </a>
             ))}

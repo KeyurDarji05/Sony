@@ -222,7 +222,7 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                 alt={slide.title}
                 className="w-full h-full object-cover transform scale-105 transition-transform duration-10000"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#142B45]/95 via-[#142B45]/82 to-black/55"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-[#1F2B16]/95 via-[#1F2B16]/82 to-black/55"></div>
             </div>
           ))}
 
@@ -237,9 +237,9 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                 <a
                   href="/export"
                   onClick={(e) => navigateExport(e, {})}
-                  className="hover:text-[#E56A27] transition-colors inline-flex items-center gap-1.5"
+                  className="hover:text-[#A4D233] transition-colors inline-flex items-center gap-1.5"
                 >
-                  <Globe className="w-3.5 h-3.5 text-[#E56A27]" />
+                  <Globe className="w-3.5 h-3.5 text-[#A4D233]" />
                   <span>Global Export</span>
                 </a>
                 {!isGlobalHub && (
@@ -250,23 +250,23 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                         <a
                           href={getExportPath({ regionSlug: activeRegionId })}
                           onClick={(e) => navigateExport(e, { regionSlug: activeRegionId })}
-                          className="hover:text-[#E56A27] transition-colors"
+                          className="hover:text-[#A4D233] transition-colors"
                         >
                           {regionMeta.shortName}
                         </a>
                         <span className="text-white/40">/</span>
-                        <span className="text-[#E56A27]">{activeMarket.name}</span>
+                        <span className="text-[#A4D233]">{activeMarket.name}</span>
                       </>
                     ) : (
-                      <span className="text-[#E56A27]">{regionMeta.name}</span>
+                      <span className="text-[#A4D233]">{regionMeta.name}</span>
                     )}
                   </>
                 )}
               </nav>
 
               {activeMarket?.priorityBadge && (
-                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#E56A27]">
-                  <Star className="w-3.5 h-3.5 fill-[#E56A27] text-[#E56A27] shrink-0" />
+                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#A4D233]">
+                  <Star className="w-3.5 h-3.5 fill-[#A4D233] text-[#A4D233] shrink-0" />
                   <span>{activeMarket.priorityBadge} · Export Division Est. 2000</span>
                 </div>
               )}
@@ -275,17 +275,17 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                 {activeMarket ? (
                   <>
                     Conveyor Roller &amp; Idler Exporter to{' '}
-                    <span className="text-[#E56A27]">{placeName}</span>
+                    <span className="text-[#A4D233]">{placeName}</span>
                   </>
                 ) : isGlobalHub ? (
                   <>
                     Global Conveyor Roller &amp; Idler Exporter from{' '}
-                    <span className="text-[#E56A27]">India</span>
+                    <span className="text-[#A4D233]">India</span>
                   </>
                 ) : (
                   <>
                     Conveyor Roller &amp; Idler Exporter for{' '}
-                    <span className="text-[#E56A27]">{regionMeta.name}</span>
+                    <span className="text-[#A4D233]">{regionMeta.name}</span>
                   </>
                 )}
               </h1>
@@ -301,7 +301,7 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <button
                   onClick={() => onOpenInquiry(`Export Quotation – ${placeName}`)}
-                  className="bg-[#E56A27] hover:bg-[#d05d1f] text-white px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-xl transition-all flex items-center gap-2 whitespace-nowrap shrink-0"
+                  className="bg-[#588000] hover:bg-[#466600] text-white px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-xl transition-all flex items-center gap-2 whitespace-nowrap shrink-0"
                 >
                   <span>Request {shortPlace} Export Quote</span>
                   <ArrowRight className="w-5 h-5" />
@@ -317,7 +317,7 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
               {/* Current Slide Caption */}
               <div className="pt-4">
                 <div className="inline-flex items-center gap-3 bg-black/55 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15">
-                  <div className="text-xs font-bold text-[#E56A27] tabular-nums">
+                  <div className="text-xs font-bold text-[#A4D233] tabular-nums">
                     0{currentSlide + 1} / 0{heroSlides.length}
                   </div>
                   <div className="h-4 w-px bg-white/25" aria-hidden="true"></div>
@@ -332,14 +332,14 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
           {/* Slider Arrows */}
           <button
             onClick={prevSlide}
-            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 bg-black/50 hover:bg-[#E56A27] text-white p-2.5 sm:p-3 rounded-full transition-all backdrop-blur-xs border border-white/20"
+            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 bg-black/50 hover:bg-[#588000] text-white p-2.5 sm:p-3 rounded-full transition-all backdrop-blur-xs border border-white/20"
             aria-label="Previous Slide"
           >
             <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
           <button
             onClick={nextSlide}
-            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 bg-black/50 hover:bg-[#E56A27] text-white p-2.5 sm:p-3 rounded-full transition-all backdrop-blur-xs border border-white/20"
+            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 bg-black/50 hover:bg-[#588000] text-white p-2.5 sm:p-3 rounded-full transition-all backdrop-blur-xs border border-white/20"
             aria-label="Next Slide"
           >
             <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -352,7 +352,7 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                 key={dotIdx}
                 onClick={() => setCurrentSlide(dotIdx)}
                 className={`h-2 rounded-full transition-all ${
-                  dotIdx === currentSlide ? 'bg-[#E56A27] w-7' : 'bg-white/50 hover:bg-white w-2'
+                  dotIdx === currentSlide ? 'bg-[#588000] w-7' : 'bg-white/50 hover:bg-white w-2'
                 }`}
                 aria-label={`Go to slide ${dotIdx + 1}`}
               ></button>
@@ -375,17 +375,17 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                     key={idx}
                     href={getExportPath(item.linkTarget)}
                     onClick={(e) => navigateExport(e, item.linkTarget!)}
-                    className="flex items-center justify-center gap-2 py-2 text-xs sm:text-sm font-extrabold tracking-wide text-[#142B45]/85 hover:text-[#E56A27] transition-colors text-center"
+                    className="flex items-center justify-center gap-2 py-2 text-xs sm:text-sm font-extrabold tracking-wide text-[#1F2B16]/85 hover:text-[#588000] transition-colors text-center"
                   >
-                    <MapPin className="w-4 h-4 text-[#E56A27] shrink-0" />
+                    <MapPin className="w-4 h-4 text-[#588000] shrink-0" />
                     <span>{item.label.toUpperCase()}</span>
                   </a>
                 ) : (
                   <div
                     key={idx}
-                    className="flex items-center justify-center gap-2 py-2 text-xs sm:text-sm font-extrabold tracking-wide text-[#142B45]/85 text-center"
+                    className="flex items-center justify-center gap-2 py-2 text-xs sm:text-sm font-extrabold tracking-wide text-[#1F2B16]/85 text-center"
                   >
-                    <MapPin className="w-4 h-4 text-[#E56A27] shrink-0" />
+                    <MapPin className="w-4 h-4 text-[#588000] shrink-0" />
                     <span>{item.label.toUpperCase()}</span>
                   </div>
                 )
@@ -400,8 +400,8 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
         {/* Global Region Switcher Bar (Always 1-click access across Tier 1, Middle East, UAE 7 Emirates, Africa 54) */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-xs">
-            <div className="text-xs font-black uppercase tracking-wider text-[#142B45] flex items-center gap-2">
-              <Globe className="w-4 h-4 text-[#E56A27]" />
+            <div className="text-xs font-black uppercase tracking-wider text-[#1F2B16] flex items-center gap-2">
+              <Globe className="w-4 h-4 text-[#588000]" />
               <span>Export Regions ({INTERNATIONAL_STATS.totalCount} Dedicated Market Pages)</span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -421,8 +421,8 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                     onClick={(e) => navigateExport(e, { regionSlug: tabItem.id })}
                     className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all border whitespace-nowrap ${
                       isActive
-                        ? 'bg-[#142B45] text-white border-[#142B45] shadow-sm'
-                        : 'bg-[#F3F5F7] text-[#142B45] border-gray-200 hover:border-[#E56A27] hover:text-[#E56A27]'
+                        ? 'bg-[#1F2B16] text-white border-[#1F2B16] shadow-sm'
+                        : 'bg-[#F4F6F0] text-[#1F2B16] border-gray-200 hover:border-[#588000] hover:text-[#588000]'
                     }`}
                   >
                     {tabItem.label}
@@ -436,7 +436,7 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                   setActiveTab('oman');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="px-3.5 py-2 rounded-lg text-xs font-bold transition-all border border-[#E56A27]/40 bg-[#E56A27]/10 text-[#142B45] hover:bg-[#E56A27] hover:text-white whitespace-nowrap"
+                className="px-3.5 py-2 rounded-lg text-xs font-bold transition-all border border-[#588000]/40 bg-[#588000]/10 text-[#1F2B16] hover:bg-[#588000] hover:text-white whitespace-nowrap"
               >
                 Oman Dedicated Page
               </a>
@@ -449,10 +449,10 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
           <div className="bg-white rounded-3xl shadow-sm border border-gray-200 p-8 sm:p-12 lg:p-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-6 space-y-5">
-                <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+                <div className="text-xs font-bold uppercase tracking-widest text-[#588000]">
                   Direct Manufacturer Export from Gujarat, India · Est. 2000
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-black text-[#142B45] leading-tight text-balance">
+                <h2 className="text-3xl sm:text-4xl font-black text-[#1F2B16] leading-tight text-balance">
                   Engineered for {shortPlace}’s Mining, Cement, Quarry &amp; Port Conveyors
                 </h2>
                 <p className="text-gray-600 text-base leading-relaxed">
@@ -469,17 +469,17 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                 </p>
 
                 {activeMarket && (
-                  <div className="bg-[#F3F5F7] rounded-2xl p-4 border border-gray-200 space-y-2.5">
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#142B45]">
+                  <div className="bg-[#F4F6F0] rounded-2xl p-4 border border-gray-200 space-y-2.5">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#1F2B16]">
                       Primary Target Sectors in {placeName}
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {activeMarket.sectors.map((sec, idx) => (
                         <div
                           key={idx}
-                          className="flex items-center gap-2 text-xs font-semibold text-[#142B45]"
+                          className="flex items-center gap-2 text-xs font-semibold text-[#1F2B16]"
                         >
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#E56A27] shrink-0" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#588000] shrink-0" />
                           <span>{sec}</span>
                         </div>
                       ))}
@@ -490,7 +490,7 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <button
                     onClick={() => onOpenInquiry(`FOB / CIF Export Quote – ${placeName}`)}
-                    className="bg-[#142B45] hover:bg-[#1a3859] text-white px-6 py-3 rounded-xl font-bold text-sm shadow-md transition-all flex items-center gap-2 whitespace-nowrap"
+                    className="bg-[#1F2B16] hover:bg-[#2C3D20] text-white px-6 py-3 rounded-xl font-bold text-sm shadow-md transition-all flex items-center gap-2 whitespace-nowrap"
                   >
                     <span>Get FOB / CIF {shortPlace} Pricing</span>
                     <ArrowRight className="w-4 h-4" />
@@ -500,7 +500,7 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                       setActiveTab('home');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="bg-[#F3F5F7] hover:bg-gray-200 text-[#142B45] border border-gray-300 px-5 py-3 rounded-xl font-bold text-sm transition-all whitespace-nowrap"
+                    className="bg-[#F4F6F0] hover:bg-gray-200 text-[#1F2B16] border border-gray-300 px-5 py-3 rounded-xl font-bold text-sm transition-all whitespace-nowrap"
                   >
                     View India Homepage
                   </button>
@@ -508,26 +508,26 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
               </div>
 
               <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
-                <div className="bg-[#F3F5F7] p-6 rounded-2xl border border-gray-200 flex flex-col">
-                  <div className="w-12 h-12 bg-[#E56A27] text-white rounded-xl flex items-center justify-center mb-4 shadow">
+                <div className="bg-[#F4F6F0] p-6 rounded-2xl border border-gray-200 flex flex-col">
+                  <div className="w-12 h-12 bg-[#588000] text-white rounded-xl flex items-center justify-center mb-4 shadow">
                     <ShieldCheck className="w-6 h-6" />
                   </div>
-                  <h3 className="font-bold text-[#142B45] text-lg mb-1">Heavy-Duty Sealing</h3>
+                  <h3 className="font-bold text-[#1F2B16] text-lg mb-1">Heavy-Duty Sealing</h3>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     Multi-labyrinth dust &amp; moisture seals with precision bearings engineered for abrasive ore, cement dust and humid coastal ports.
                   </p>
                 </div>
                 <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex flex-col">
-                  <div className="w-12 h-12 bg-[#142B45] text-white rounded-xl flex items-center justify-center mb-4 shadow">
+                  <div className="w-12 h-12 bg-[#1F2B16] text-white rounded-xl flex items-center justify-center mb-4 shadow">
                     <Ship className="w-6 h-6" />
                   </div>
-                  <h3 className="font-bold text-[#142B45] text-lg mb-1">Gujarat Port Access</h3>
+                  <h3 className="font-bold text-[#1F2B16] text-lg mb-1">Gujarat Port Access</h3>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     Rapid container stuffing &amp; export shipping from Mundra, Hazira, Pipavav and Nhava Sheva ports to {shortPlace}.
                   </p>
                 </div>
-                <div className="bg-[#142B45] text-white p-6 rounded-2xl shadow-md flex flex-col">
-                  <div className="w-12 h-12 bg-[#E56A27] text-white rounded-xl flex items-center justify-center mb-4 shadow">
+                <div className="bg-[#1F2B16] text-white p-6 rounded-2xl shadow-md flex flex-col">
+                  <div className="w-12 h-12 bg-[#588000] text-white rounded-xl flex items-center justify-center mb-4 shadow">
                     <Wrench className="w-6 h-6" />
                   </div>
                   <h3 className="font-bold text-white text-lg mb-1">Custom EPC Drawings</h3>
@@ -535,11 +535,11 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                     Manufactured to client technical drawings, shaft profiles, troughing angles and ISO / DIN / IS / CEMA dimensional specs.
                   </p>
                 </div>
-                <div className="bg-[#F3F5F7] p-6 rounded-2xl border border-gray-200 flex flex-col">
-                  <div className="w-12 h-12 bg-[#E56A27] text-white rounded-xl flex items-center justify-center mb-4 shadow">
+                <div className="bg-[#F4F6F0] p-6 rounded-2xl border border-gray-200 flex flex-col">
+                  <div className="w-12 h-12 bg-[#588000] text-white rounded-xl flex items-center justify-center mb-4 shadow">
                     <Package className="w-6 h-6" />
                   </div>
-                  <h3 className="font-bold text-[#142B45] text-lg mb-1">Seaworthy Export Packing</h3>
+                  <h3 className="font-bold text-[#1F2B16] text-lg mb-1">Seaworthy Export Packing</h3>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     Anti-rust industrial finish, fumigated wooden crates/pallets and complete commercial invoice, packing list &amp; COO documentation.
                   </p>
@@ -555,10 +555,10 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
             <div className="bg-white rounded-3xl shadow-sm border border-gray-200 p-8 sm:p-10 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+                  <div className="text-xs font-bold uppercase tracking-widest text-[#588000]">
                     United Arab Emirates · Complete Regional Coverage
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#142B45]">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#1F2B16]">
                     Dedicated Conveyor Supply Pages Across All 7 UAE Emirates
                   </h2>
                 </div>
@@ -567,7 +567,7 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                   onClick={(e) =>
                     navigateExport(e, { regionSlug: 'middle-east', countrySlug: 'uae' })
                   }
-                  className="text-xs font-bold text-[#E56A27] hover:underline whitespace-nowrap"
+                  className="text-xs font-bold text-[#588000] hover:underline whitespace-nowrap"
                 >
                   UAE Overview Page →
                 </a>
@@ -585,8 +585,8 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                       }
                       className={`rounded-2xl p-5 border transition-all flex flex-col justify-between gap-3 group ${
                         isCurrent
-                          ? 'bg-[#142B45] text-white border-[#142B45] shadow-md'
-                          : 'bg-[#F3F5F7] border-gray-200 hover:border-[#E56A27]'
+                          ? 'bg-[#1F2B16] text-white border-[#1F2B16] shadow-md'
+                          : 'bg-[#F4F6F0] border-gray-200 hover:border-[#588000]'
                       }`}
                     >
                       <div className="space-y-2">
@@ -595,17 +595,17 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                             className={`text-base font-black flex items-center gap-1.5 ${
                               isCurrent
                                 ? 'text-white'
-                                : 'text-[#142B45] group-hover:text-[#E56A27] transition-colors'
+                                : 'text-[#1F2B16] group-hover:text-[#588000] transition-colors'
                             }`}
                           >
-                            <MapPin className="w-4 h-4 text-[#E56A27] shrink-0" />
+                            <MapPin className="w-4 h-4 text-[#588000] shrink-0" />
                             <span>{em.name}</span>
                           </span>
                           <ArrowRight
                             className={`w-4 h-4 shrink-0 ${
                               isCurrent
-                                ? 'text-[#E56A27]'
-                                : 'text-gray-400 group-hover:text-[#E56A27]'
+                                ? 'text-[#588000]'
+                                : 'text-gray-400 group-hover:text-[#588000]'
                             }`}
                           />
                         </div>
@@ -620,8 +620,8 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                       <div
                         className={`text-[11px] font-bold pt-2 border-t ${
                           isCurrent
-                            ? 'border-white/15 text-[#E56A27]'
-                            : 'border-gray-200 text-[#142B45]/75'
+                            ? 'border-white/15 text-[#A4D233]'
+                            : 'border-gray-200 text-[#1F2B16]/75'
                         }`}
                       >
                         {em.transitWindow}
@@ -632,7 +632,7 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                 {/* 8th balanced card: Direct UAE Export Quote CTA to keep 4x2 grid zero-orphan */}
                 <button
                   onClick={() => onOpenInquiry('UAE All 7 Emirates Export Quotation')}
-                  className="rounded-2xl p-5 bg-[#E56A27] hover:bg-[#d05d1f] text-white transition-all flex flex-col justify-between text-left shadow-md"
+                  className="rounded-2xl p-5 bg-[#588000] hover:bg-[#466600] text-white transition-all flex flex-col justify-between text-left shadow-md"
                 >
                   <div className="space-y-2">
                     <div className="text-xs font-bold uppercase tracking-widest text-white/85">
@@ -658,10 +658,10 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
         {/* Complete 5-Category / 23-Product Export Catalog */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#588000]">
               Export Product Range for {placeName}
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#142B45] text-balance">
+            <h2 className="text-3xl sm:text-4xl font-black text-[#1F2B16] text-balance">
               Conveyor Rollers, Frames, Pulleys, Gears &amp; Spares Exported to {shortPlace}
             </h2>
             <p className="text-gray-600 text-sm sm:text-base">
@@ -693,12 +693,12 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                       alt={`${category.name} Exporter to ${placeName}`}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#142B45]/80 via-transparent to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1F2B16]/80 via-transparent to-transparent"></div>
                     <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between">
                       <h3 className="text-2xl font-black text-white tracking-tight">
                         {category.name}
                       </h3>
-                      <span className="text-xs font-bold text-[#E56A27] bg-black/55 backdrop-blur-xs px-2.5 py-1 rounded-md tabular-nums">
+                      <span className="text-xs font-bold text-[#A4D233] bg-black/60 backdrop-blur-xs px-2.5 py-1 rounded-md tabular-nums">
                         {subProducts.length} {subProducts.length === 1 ? 'Type' : 'Types'}
                       </span>
                     </div>
@@ -716,9 +716,9 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                           <li key={prod.id}>
                             <button
                               onClick={() => onSelectProductCategory(category.id)}
-                              className="w-full text-left flex items-center gap-2 text-xs font-semibold text-[#142B45] hover:text-[#E56A27] transition-colors py-0.5"
+                              className="w-full text-left flex items-center gap-2 text-xs font-semibold text-[#1F2B16] hover:text-[#588000] transition-colors py-0.5"
                             >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#E56A27] shrink-0" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#588000] shrink-0" />
                               <span>{prod.name}</span>
                             </button>
                           </li>
@@ -729,7 +729,7 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                     <div className="pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
                       <button
                         onClick={() => onSelectProductCategory(category.id)}
-                        className="text-xs font-bold text-[#142B45] hover:text-[#E56A27] flex items-center gap-1 whitespace-nowrap"
+                        className="text-xs font-bold text-[#1F2B16] hover:text-[#588000] flex items-center gap-1 whitespace-nowrap"
                       >
                         <span>Explore {category.name}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -738,7 +738,7 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                         onClick={() =>
                           onOpenInquiry(`${category.name} Export – ${placeName}`)
                         }
-                        className="bg-[#E56A27] hover:bg-[#d05d1f] text-white px-4 py-2 rounded-lg text-xs font-bold shadow transition-all whitespace-nowrap"
+                        className="bg-[#588000] hover:bg-[#466600] text-white px-4 py-2 rounded-lg text-xs font-bold shadow transition-all whitespace-nowrap"
                       >
                         Export Quote
                       </button>
@@ -754,10 +754,10 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
         <section className="bg-white py-20 border-y border-gray-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="text-center max-w-3xl mx-auto space-y-3">
-              <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#588000]">
                 {regionMeta.name} Applications
               </div>
-              <h2 className="text-3xl sm:text-4xl font-black text-[#142B45] text-balance">
+              <h2 className="text-3xl sm:text-4xl font-black text-[#1F2B16] text-balance">
                 Trusted Conveyor Components for {placeName}’s Core Industries
               </h2>
               <p className="text-gray-600 text-sm sm:text-base">
@@ -770,7 +770,7 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
               {regionMeta.industryCards.map((ind) => (
                 <div
                   key={ind.id}
-                  className="bg-[#F3F5F7] rounded-2xl overflow-hidden shadow-sm border border-gray-200 flex flex-col group"
+                  className="bg-[#F4F6F0] rounded-2xl overflow-hidden shadow-sm border border-gray-200 flex flex-col group"
                 >
                   <div className="h-44 overflow-hidden relative">
                     <img
@@ -778,7 +778,7 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                       alt={`${ind.name} – ${placeName}`}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#142B45]/85 via-black/20 to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1F2B16]/85 via-black/20 to-transparent"></div>
                     <h3 className="absolute bottom-3 left-4 right-4 text-white font-bold text-base leading-tight">
                       {ind.name}
                     </h3>
@@ -790,9 +790,9 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                         {ind.applications.map((app, aIdx) => (
                           <li
                             key={aIdx}
-                            className="flex items-center gap-1.5 text-[11px] font-semibold text-[#142B45]"
+                            className="flex items-center gap-1.5 text-[11px] font-semibold text-[#1F2B16]"
                           >
-                            <CheckCircle2 className="w-3 h-3 text-[#E56A27] shrink-0" />
+                            <CheckCircle2 className="w-3 h-3 text-[#588000] shrink-0" />
                             <span>{app}</span>
                           </li>
                         ))}
@@ -800,7 +800,7 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                     </div>
                     <button
                       onClick={() => onOpenInquiry(`${ind.name} – ${placeName}`)}
-                      className="text-xs font-bold text-[#E56A27] hover:underline flex items-center gap-1"
+                      className="text-xs font-bold text-[#588000] hover:underline flex items-center gap-1"
                     >
                       <span>Request Export Pricing</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -811,11 +811,11 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
             </div>
 
             {/* Searchable Regional Country / Emirate SEO Directory */}
-            <div className="bg-[#F3F5F7] rounded-2xl p-6 sm:p-8 border border-gray-200 space-y-6">
+            <div className="bg-[#F4F6F0] rounded-2xl p-6 sm:p-8 border border-gray-200 space-y-6">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <h3 className="text-xl font-black text-[#142B45] flex items-center gap-2">
-                    <Building2 className="w-5 h-5 text-[#E56A27] shrink-0" />
+                  <h3 className="text-xl font-black text-[#1F2B16] flex items-center gap-2">
+                    <Building2 className="w-5 h-5 text-[#588000] shrink-0" />
                     <span>
                       {activeRegionId === 'africa'
                         ? `All ${AFRICA_COUNTRIES.length} Countries in Africa (${INTERNATIONAL_STATS.africaPriorityCount} First Commercial Priority)`
@@ -839,8 +839,8 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                         onClick={() => setOnlyPriority(false)}
                         className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors ${
                           !onlyPriority
-                            ? 'bg-[#142B45] text-white'
-                            : 'text-gray-600 hover:text-[#142B45]'
+                            ? 'bg-[#1F2B16] text-white'
+                            : 'text-gray-600 hover:text-[#1F2B16]'
                         }`}
                       >
                         All ({regionMarkets.length})
@@ -849,8 +849,8 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                         onClick={() => setOnlyPriority(true)}
                         className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors flex items-center gap-1 ${
                           onlyPriority
-                            ? 'bg-[#E56A27] text-white'
-                            : 'text-gray-600 hover:text-[#142B45]'
+                            ? 'bg-[#588000] text-white'
+                            : 'text-gray-600 hover:text-[#1F2B16]'
                         }`}
                       >
                         <Star className="w-3 h-3" />
@@ -873,7 +873,7 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder={`Search ${regionMeta.shortName}...`}
-                        className="pl-9 pr-3 py-1.5 bg-white border border-gray-200 rounded-lg text-xs font-medium text-[#142B45] focus:outline-none focus:ring-2 focus:ring-[#E56A27] w-52 sm:w-60"
+                        className="pl-9 pr-3 py-1.5 bg-white border border-gray-200 rounded-lg text-xs font-medium text-[#1F2B16] focus:outline-none focus:ring-2 focus:ring-[#588000] w-52 sm:w-60"
                       />
                     </div>
                   )}
@@ -888,7 +888,7 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                       setSearchQuery('');
                       setOnlyPriority(false);
                     }}
-                    className="text-[#E56A27] font-bold hover:underline"
+                    className="text-[#588000] font-bold hover:underline"
                   >
                     Reset filter
                   </button>
@@ -914,10 +914,10 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                         onClick={(e) => navigateExport(e, itemTarget)}
                         className={`rounded-xl px-4 py-3.5 border transition-all flex flex-col justify-between gap-2 group ${
                           isActive
-                            ? 'bg-[#142B45] text-white border-[#142B45] shadow-md'
+                            ? 'bg-[#1F2B16] text-white border-[#1F2B16] shadow-md'
                             : market.isPriority
-                            ? 'bg-white border-[#E56A27]/40 hover:border-[#E56A27] shadow-xs'
-                            : 'bg-white border-gray-200 hover:border-[#E56A27]'
+                            ? 'bg-white border-[#588000]/40 hover:border-[#588000] shadow-xs'
+                            : 'bg-white border-gray-200 hover:border-[#588000]'
                         }`}
                       >
                         <div className="space-y-1">
@@ -926,18 +926,18 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                               className={`text-sm font-bold flex items-center gap-1.5 ${
                                 isActive
                                   ? 'text-white'
-                                  : 'text-[#142B45] group-hover:text-[#E56A27] transition-colors'
+                                  : 'text-[#1F2B16] group-hover:text-[#588000] transition-colors'
                               }`}
                             >
-                              <MapPin className="w-3.5 h-3.5 text-[#E56A27] shrink-0" />
+                              <MapPin className="w-3.5 h-3.5 text-[#588000] shrink-0" />
                               <span>{market.name}</span>
                             </span>
                             {market.isPriority && (
                               <span
                                 className={`text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
                                   isActive
-                                    ? 'bg-[#E56A27] text-white'
-                                    : 'bg-[#E56A27]/12 text-[#E56A27]'
+                                    ? 'bg-[#588000] text-white'
+                                    : 'bg-[#588000]/12 text-[#588000]'
                                 }`}
                               >
                                 Priority
@@ -955,8 +955,8 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                         <div
                           className={`flex items-center justify-between text-[11px] font-bold pt-1.5 border-t ${
                             isActive
-                              ? 'border-white/15 text-[#E56A27]'
-                              : 'border-gray-100 text-[#142B45]/70 group-hover:text-[#E56A27]'
+                              ? 'border-white/15 text-[#A4D233]'
+                              : 'border-gray-100 text-[#1F2B16]/70 group-hover:text-[#588000]'
                           }`}
                         >
                           <span>Open {market.name} Page</span>
@@ -981,10 +981,10 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-3xl shadow-sm border border-gray-200 p-8 sm:p-12 space-y-8">
             <div className="max-w-3xl space-y-2">
-              <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#588000]">
                 Seamless Global Export Process
               </div>
-              <h2 className="text-3xl font-black text-[#142B45]">
+              <h2 className="text-3xl font-black text-[#1F2B16]">
                 How We Export Conveyor Components to {placeName}
               </h2>
             </div>
@@ -1020,17 +1020,17 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                 return (
                   <div
                     key={item.step}
-                    className="bg-[#F3F5F7] rounded-2xl p-6 border border-gray-200 space-y-3"
+                    className="bg-[#F4F6F0] rounded-2xl p-6 border border-gray-200 space-y-3"
                   >
                     <div className="flex items-center justify-between">
-                      <div className="w-10 h-10 bg-[#142B45] text-white rounded-xl flex items-center justify-center">
-                        <Icon className="w-5 h-5 text-[#E56A27]" />
+                      <div className="w-10 h-10 bg-[#1F2B16] text-white rounded-xl flex items-center justify-center">
+                        <Icon className="w-5 h-5 text-[#A4D233]" />
                       </div>
-                      <span className="text-sm font-black text-[#E56A27] tabular-nums">
+                      <span className="text-sm font-black text-[#588000] tabular-nums">
                         {item.step}
                       </span>
                     </div>
-                    <h3 className="font-bold text-[#142B45] text-base">{item.title}</h3>
+                    <h3 className="font-bold text-[#1F2B16] text-base">{item.title}</h3>
                     <p className="text-xs text-gray-600 leading-relaxed">{item.desc}</p>
                   </div>
                 );
@@ -1041,11 +1041,11 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
 
         {/* Export Desk Quotation CTA */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#142B45] rounded-3xl p-8 sm:p-12 lg:p-16 text-white relative overflow-hidden shadow-2xl">
-            <div className="absolute right-0 top-0 bottom-0 w-1/2 opacity-10 bg-[radial-gradient(#E56A27_1.5px,transparent_1.5px)] [background-size:20px_20px]"></div>
+          <div className="bg-[#1F2B16] rounded-3xl p-8 sm:p-12 lg:p-16 text-white relative overflow-hidden shadow-2xl">
+            <div className="absolute right-0 top-0 bottom-0 w-1/2 opacity-15 bg-[radial-gradient(#A4D233_1.5px,transparent_1.5px)] [background-size:20px_20px]"></div>
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8 space-y-5">
-                <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+                <div className="text-xs font-bold uppercase tracking-widest text-[#A4D233]">
                   International Export Desk · {placeName}
                 </div>
                 <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight text-balance">
@@ -1057,16 +1057,16 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1 text-sm font-semibold">
                   <a
                     href="tel:+919426406311"
-                    className="flex items-center gap-2 text-white hover:text-[#E56A27] transition-colors whitespace-nowrap"
+                    className="flex items-center gap-2 text-white hover:text-[#A4D233] transition-colors whitespace-nowrap"
                   >
-                    <Phone className="w-4 h-4 text-[#E56A27] shrink-0" />
+                    <Phone className="w-4 h-4 text-[#A4D233] shrink-0" />
                     <span>+91 94264 06311 (WhatsApp &amp; Export Desk)</span>
                   </a>
                   <a
                     href="mailto:sonyengineers11@gmail.com"
-                    className="flex items-center gap-2 text-white hover:text-[#E56A27] transition-colors whitespace-nowrap"
+                    className="flex items-center gap-2 text-white hover:text-[#A4D233] transition-colors whitespace-nowrap"
                   >
-                    <Mail className="w-4 h-4 text-[#E56A27] shrink-0" />
+                    <Mail className="w-4 h-4 text-[#A4D233] shrink-0" />
                     <span>sonyengineers11@gmail.com</span>
                   </a>
                 </div>
@@ -1075,7 +1075,7 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
               <div className="lg:col-span-4 flex flex-col gap-3">
                 <button
                   onClick={() => onOpenInquiry(`Export Quotation – ${placeName}`)}
-                  className="bg-[#E56A27] hover:bg-[#d05d1f] text-white px-7 py-3.5 rounded-xl font-bold text-base shadow-lg transition-all flex items-center justify-center gap-2 whitespace-nowrap"
+                  className="bg-[#588000] hover:bg-[#466600] text-white px-7 py-3.5 rounded-xl font-bold text-base shadow-lg transition-all flex items-center justify-center gap-2 whitespace-nowrap"
                 >
                   <span>Request Export Quote</span>
                   <ArrowRight className="w-5 h-5" />
@@ -1085,7 +1085,7 @@ export const InternationalExportView: React.FC<InternationalExportViewProps> = (
                     href="tel:+919426406311"
                     className="bg-white/10 hover:bg-white/20 text-white border border-white/25 px-4 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 whitespace-nowrap"
                   >
-                    <Phone className="w-4 h-4 text-[#E56A27] shrink-0" />
+                    <Phone className="w-4 h-4 text-[#A4D233] shrink-0" />
                     <span>Call Now</span>
                   </a>
                   <a

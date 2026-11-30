@@ -81,7 +81,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
                 className="w-full h-full object-cover transform scale-105 transition-transform duration-10000"
               />
               {/* Multi-layer gradient overlays for crisp text contrast */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#142B45]/95 via-[#142B45]/80 to-black/55"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-[#1F2B16]/95 via-[#1F2B16]/80 to-black/55"></div>
             </div>
           ))}
 
@@ -89,13 +89,13 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
           <div className="max-w-7xl mx-auto px-14 sm:px-16 lg:px-20 relative z-20 pt-20 pb-24 w-full">
             <div className="max-w-3xl space-y-6">
               
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#A4D233]">
                 <Sparkles className="w-4 h-4 shrink-0" />
                 <span>Established in 2000 · GIDC, V.U. Nagar, Anand, Gujarat</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight leading-[1.1] text-balance">
-                Conveyor Roller Manufacturer &amp; Supplier <span className="text-[#E56A27]">in India</span>
+                Conveyor Roller Manufacturer &amp; Supplier <span className="text-[#A4D233]">in India</span>
               </h1>
 
               <p className="text-gray-200 text-base sm:text-lg max-w-2xl leading-relaxed font-medium">
@@ -105,7 +105,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <button
                   onClick={() => onOpenInquiry()}
-                  className="bg-[#E56A27] hover:bg-[#d05d1f] text-white px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-xl transition-all flex items-center gap-2 whitespace-nowrap shrink-0"
+                  className="bg-[#588000] hover:bg-[#466600] text-white px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-xl transition-all flex items-center gap-2 whitespace-nowrap shrink-0"
                 >
                   <span>Request a Quote</span>
                   <ArrowRight className="w-5 h-5" />
@@ -121,7 +121,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
               {/* Current Slide Caption */}
               <div className="pt-4">
                 <div className="inline-flex items-center gap-3 bg-black/55 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15">
-                  <div className="text-xs font-bold text-[#E56A27] tabular-nums">
+                  <div className="text-xs font-bold text-[#A4D233] tabular-nums">
                     0{currentSlide + 1} / 0{heroSlides.length}
                   </div>
                   <div className="h-4 w-px bg-white/25" aria-hidden="true"></div>
@@ -135,14 +135,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
           {/* Slider Navigation Arrows */}
           <button
             onClick={prevSlide}
-            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 bg-black/50 hover:bg-[#E56A27] text-white p-2.5 sm:p-3 rounded-full transition-all backdrop-blur-xs border border-white/20"
+            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 bg-black/50 hover:bg-[#588000] text-white p-2.5 sm:p-3 rounded-full transition-all backdrop-blur-xs border border-white/20"
             aria-label="Previous Slide"
           >
             <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
           <button
             onClick={nextSlide}
-            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 bg-black/50 hover:bg-[#E56A27] text-white p-2.5 sm:p-3 rounded-full transition-all backdrop-blur-xs border border-white/20"
+            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 bg-black/50 hover:bg-[#588000] text-white p-2.5 sm:p-3 rounded-full transition-all backdrop-blur-xs border border-white/20"
             aria-label="Next Slide"
           >
             <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -155,7 +155,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
                 key={dotIdx}
                 onClick={() => setCurrentSlide(dotIdx)}
                 className={`h-2 rounded-full transition-all ${
-                  dotIdx === currentSlide ? 'bg-[#E56A27] w-7' : 'bg-white/50 hover:bg-white w-2'
+                  dotIdx === currentSlide ? 'bg-[#588000] w-7' : 'bg-white/50 hover:bg-white w-2'
                 }`}
                 aria-label={`Go to slide ${dotIdx + 1}`}
               ></button>
@@ -174,9 +174,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
               {['CEMENT CORP', 'STEEL AUTHORITY', 'MINING INDIA', 'SUGARFED', 'POWERGRID', 'HEAVY ENG'].map((brand, i) => (
                 <div
                   key={i}
-                  className="flex items-center justify-center gap-2 py-2 text-sm sm:text-base font-extrabold tracking-wide text-[#142B45]/80 hover:text-[#142B45] transition-colors whitespace-nowrap"
+                  className="flex items-center justify-center gap-2 py-2 text-sm sm:text-base font-extrabold tracking-wide text-[#1F2B16]/80 hover:text-[#1F2B16] transition-colors whitespace-nowrap"
                 >
-                  <Star className="w-4 h-4 text-[#E56A27] fill-[#E56A27] shrink-0" />
+                  <Star className="w-4 h-4 text-[#588000] fill-[#588000] shrink-0" />
                   <span>{brand}</span>
                 </div>
               ))}
@@ -194,10 +194,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             <div className="lg:col-span-6 space-y-5">
-              <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#588000]">
                 Manufacturing Excellence Since 2000
               </div>
-              <h2 className="text-3xl sm:text-4xl font-black text-[#142B45] leading-tight text-balance">
+              <h2 className="text-3xl sm:text-4xl font-black text-[#1F2B16] leading-tight text-balance">
                 Reliable MS Conveyor Rollers, Idlers &amp; Pulleys Built to Drawing
               </h2>
               <p className="text-gray-600 text-base leading-relaxed">
@@ -209,48 +209,48 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
                   onClick={() => setActiveTab('about')}
-                  className="bg-[#142B45] hover:bg-[#1a3859] text-white px-6 py-3 rounded-xl font-bold text-sm shadow-md transition-all flex items-center gap-2 whitespace-nowrap"
+                  className="bg-[#1F2B16] hover:bg-[#2C3D20] text-white px-6 py-3 rounded-xl font-bold text-sm shadow-md transition-all flex items-center gap-2 whitespace-nowrap"
                 >
                   <span>Discover Our Company Profile</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setActiveTab('knowledge')}
-                  className="bg-[#F3F5F7] hover:bg-gray-200 text-[#142B45] border border-gray-300 px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 whitespace-nowrap"
+                  className="bg-[#F4F6F0] hover:bg-gray-200 text-[#1F2B16] border border-gray-300 px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 whitespace-nowrap"
                 >
-                  <BookOpen className="w-4 h-4 text-[#E56A27]" />
+                  <BookOpen className="w-4 h-4 text-[#588000]" />
                   <span>Technical Knowledge Centre</span>
                 </button>
               </div>
             </div>
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
-              <div className="bg-[#F3F5F7] p-6 rounded-2xl border border-gray-200 flex flex-col">
-                <div className="w-12 h-12 bg-[#E56A27] text-white rounded-xl flex items-center justify-center mb-4 shadow">
+              <div className="bg-[#F4F6F0] p-6 rounded-2xl border border-gray-200 flex flex-col">
+                <div className="w-12 h-12 bg-[#588000] text-white rounded-xl flex items-center justify-center mb-4 shadow">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
-                <h3 className="font-bold text-[#142B45] text-lg mb-1">Established 2000</h3>
+                <h3 className="font-bold text-[#1F2B16] text-lg mb-1">Established 2000</h3>
                 <p className="text-xs text-gray-600 leading-relaxed">Over 25 years of continuous manufacturing excellence.</p>
               </div>
               <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex flex-col">
-                <div className="w-12 h-12 bg-[#142B45] text-white rounded-xl flex items-center justify-center mb-4 shadow">
+                <div className="w-12 h-12 bg-[#1F2B16] text-white rounded-xl flex items-center justify-center mb-4 shadow">
                   <Users className="w-6 h-6" />
                 </div>
-                <h3 className="font-bold text-[#142B45] text-lg mb-1">Expert Team</h3>
+                <h3 className="font-bold text-[#1F2B16] text-lg mb-1">Expert Team</h3>
                 <p className="text-xs text-gray-600 leading-relaxed">Skilled professionals with 20+ years of experience.</p>
               </div>
-              <div className="bg-[#142B45] text-white p-6 rounded-2xl shadow-md flex flex-col">
-                <div className="w-12 h-12 bg-[#E56A27] text-white rounded-xl flex items-center justify-center mb-4 shadow">
+              <div className="bg-[#1F2B16] text-white p-6 rounded-2xl shadow-md flex flex-col">
+                <div className="w-12 h-12 bg-[#588000] text-white rounded-xl flex items-center justify-center mb-4 shadow">
                   <Wrench className="w-6 h-6" />
                 </div>
                 <h3 className="font-bold text-white text-lg mb-1">Custom Solutions</h3>
                 <p className="text-xs text-gray-300 leading-relaxed">Engineered to meet exact client specifications.</p>
               </div>
-              <div className="bg-[#F3F5F7] p-6 rounded-2xl border border-gray-200 flex flex-col">
-                <div className="w-12 h-12 bg-[#E56A27] text-white rounded-xl flex items-center justify-center mb-4 shadow">
+              <div className="bg-[#F4F6F0] p-6 rounded-2xl border border-gray-200 flex flex-col">
+                <div className="w-12 h-12 bg-[#588000] text-white rounded-xl flex items-center justify-center mb-4 shadow">
                   <Package className="w-6 h-6" />
                 </div>
-                <h3 className="font-bold text-[#142B45] text-lg mb-1">Bulk Supply</h3>
+                <h3 className="font-bold text-[#1F2B16] text-lg mb-1">Bulk Supply</h3>
                 <p className="text-xs text-gray-600 leading-relaxed">Serving domestic &amp; international industrial plants.</p>
               </div>
             </div>
@@ -262,10 +262,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
       {/* Product Range Preview Section — Exact 5 Categories & Sub-products */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
-          <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+          <div className="text-xs font-bold uppercase tracking-widest text-[#588000]">
             Our Product Range
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#142B45] text-balance">
+          <h2 className="text-3xl sm:text-4xl font-black text-[#1F2B16] text-balance">
             Industrial Conveyor Rollers, Idlers, Frames &amp; Pulleys
           </h2>
           <p className="text-gray-600 text-sm sm:text-base">
@@ -297,12 +297,12 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
                     alt={category.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#142B45]/80 via-transparent to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1F2B16]/80 via-transparent to-transparent"></div>
                   <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between">
                     <h3 className="text-2xl font-black text-white tracking-tight">
                       {category.name}
                     </h3>
-                    <span className="text-xs font-bold text-[#E56A27] bg-black/55 backdrop-blur-xs px-2.5 py-1 rounded-md tabular-nums">
+                    <span className="text-xs font-bold text-[#A4D233] bg-black/60 backdrop-blur-xs px-2.5 py-1 rounded-md tabular-nums">
                       {subProducts.length} {subProducts.length === 1 ? 'Type' : 'Types'}
                     </span>
                   </div>
@@ -322,9 +322,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
                         <li key={prod.id}>
                           <button
                             onClick={() => onSelectProductCategory(category.id)}
-                            className="w-full text-left flex items-center gap-2 text-xs font-semibold text-[#142B45] hover:text-[#E56A27] transition-colors py-0.5"
+                            className="w-full text-left flex items-center gap-2 text-xs font-semibold text-[#1F2B16] hover:text-[#588000] transition-colors py-0.5"
                           >
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#E56A27] shrink-0" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#588000] shrink-0" />
                             <span>{prod.name}</span>
                           </button>
                         </li>
@@ -335,14 +335,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
                   <div className="pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
                     <button
                       onClick={() => onSelectProductCategory(category.id)}
-                      className="text-xs font-bold text-[#142B45] hover:text-[#E56A27] flex items-center gap-1 whitespace-nowrap"
+                      className="text-xs font-bold text-[#1F2B16] hover:text-[#588000] flex items-center gap-1 whitespace-nowrap"
                     >
                       <span>Explore {category.name}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                     <button
                       onClick={() => onOpenInquiry(category.name)}
-                      className="bg-[#E56A27] hover:bg-[#d05d1f] text-white px-4 py-2 rounded-lg text-xs font-bold shadow transition-all whitespace-nowrap"
+                      className="bg-[#588000] hover:bg-[#466600] text-white px-4 py-2 rounded-lg text-xs font-bold shadow transition-all whitespace-nowrap"
                     >
                       Inquire Now
                     </button>
@@ -356,7 +356,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
         <div className="text-center mt-12">
           <button
             onClick={() => setActiveTab('products')}
-            className="bg-[#142B45] hover:bg-[#1a3859] text-white px-8 py-4 rounded-xl font-bold text-base shadow-lg transition-all inline-flex items-center gap-2"
+            className="bg-[#1F2B16] hover:bg-[#2C3D20] text-white px-8 py-4 rounded-xl font-bold text-base shadow-lg transition-all inline-flex items-center gap-2"
           >
             <span>View Full Product Catalog</span>
             <ArrowRight className="w-5 h-5" />
@@ -368,10 +368,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
       <section className="bg-white py-20 border-y border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#588000]">
               Industries We Serve
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#142B45] text-balance">
+            <h2 className="text-3xl sm:text-4xl font-black text-[#1F2B16] text-balance">
               Conveyor Components for Industrial Applications
             </h2>
             <p className="text-gray-600 text-sm sm:text-base">
@@ -381,10 +381,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {INDUSTRIES_SERVED.map((ind) => (
-              <div key={ind.id} className="bg-[#F3F5F7] rounded-2xl overflow-hidden shadow-sm border border-gray-200 flex flex-col group">
+              <div key={ind.id} className="bg-[#F4F6F0] rounded-2xl overflow-hidden shadow-sm border border-gray-200 flex flex-col group">
                 <div className="h-44 overflow-hidden relative">
                   <img src={ind.image} alt={ind.seoTitle} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#142B45]/85 via-black/20 to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1F2B16]/85 via-black/20 to-transparent"></div>
                   <h3 className="absolute bottom-3 left-4 right-4 text-white font-bold text-base leading-tight">
                     {ind.name}
                   </h3>
@@ -395,8 +395,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
                     {ind.applications && (
                       <ul className="space-y-1 pt-2 border-t border-gray-200/80">
                         {ind.applications.slice(0, 3).map((app, aIdx) => (
-                          <li key={aIdx} className="flex items-center gap-1.5 text-[11px] font-semibold text-[#142B45]">
-                            <CheckCircle2 className="w-3 h-3 text-[#E56A27] shrink-0" />
+                          <li key={aIdx} className="flex items-center gap-1.5 text-[11px] font-semibold text-[#1F2B16]">
+                            <CheckCircle2 className="w-3 h-3 text-[#588000] shrink-0" />
                             <span>{app}</span>
                           </li>
                         ))}
@@ -405,7 +405,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
                   </div>
                   <button
                     onClick={() => onOpenInquiry(`Quotation for ${ind.name}`)}
-                    className="text-xs font-bold text-[#E56A27] hover:underline flex items-center gap-1"
+                    className="text-xs font-bold text-[#588000] hover:underline flex items-center gap-1"
                   >
                     <span>Request Industry Quote</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -416,9 +416,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
           </div>
 
           {/* All 16 Industrial Sectors — balanced 4x4 grid with zero orphans */}
-          <div className="bg-[#F3F5F7] rounded-2xl p-6 sm:p-8 border border-gray-200 space-y-5">
+          <div className="bg-[#F4F6F0] rounded-2xl p-6 sm:p-8 border border-gray-200 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <h3 className="text-lg font-black text-[#142B45]">
+              <h3 className="text-lg font-black text-[#1F2B16]">
                 16 Industrial Sectors Supported Across India
               </h3>
               <span className="text-xs font-semibold text-gray-500">
@@ -430,10 +430,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
                 <button
                   key={sIdx}
                   onClick={() => onOpenInquiry(`Conveyor Components for ${sector.name}`)}
-                  className="bg-white hover:border-[#E56A27] border border-gray-200 rounded-xl px-4 py-3 text-left flex items-center gap-2.5 transition-all group"
+                  className="bg-white hover:border-[#588000] border border-gray-200 rounded-xl px-4 py-3 text-left flex items-center gap-2.5 transition-all group"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-[#E56A27] shrink-0" />
-                  <span className="text-xs sm:text-sm font-semibold text-[#142B45] group-hover:text-[#E56A27] transition-colors">
+                  <CheckCircle2 className="w-4 h-4 text-[#588000] shrink-0" />
+                  <span className="text-xs sm:text-sm font-semibold text-[#1F2B16] group-hover:text-[#588000] transition-colors">
                     {sector.name}
                   </span>
                 </button>
@@ -447,10 +447,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="bg-white rounded-3xl shadow-sm border border-gray-200 p-8 sm:p-12 space-y-8">
           <div className="max-w-4xl space-y-4">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#588000]">
               Pan-India Industrial Supply · Manufactured in Anand, Gujarat
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#142B45] leading-tight text-balance">
+            <h2 className="text-3xl sm:text-4xl font-black text-[#1F2B16] leading-tight text-balance">
               Industrial Conveyor Roller Manufacturer Serving Major States and Cities in India
             </h2>
             <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
@@ -467,8 +467,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
               onClick={() => setSelectedState('all')}
               className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 border ${
                 selectedState === 'all'
-                  ? 'bg-[#142B45] text-white border-[#142B45] shadow-sm'
-                  : 'bg-[#F3F5F7] text-[#142B45] border-gray-200 hover:border-[#E56A27] hover:text-[#E56A27]'
+                  ? 'bg-[#1F2B16] text-white border-[#1F2B16] shadow-sm'
+                  : 'bg-[#F4F6F0] text-[#1F2B16] border-gray-200 hover:border-[#588000] hover:text-[#588000]'
               }`}
             >
               All 10 States (57 Cities)
@@ -479,8 +479,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
                 onClick={() => setSelectedState(state.id)}
                 className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 border ${
                   selectedState === state.id
-                    ? 'bg-[#E56A27] text-white border-[#E56A27] shadow-sm'
-                    : 'bg-white text-[#142B45] border-gray-200 hover:border-[#E56A27] hover:text-[#E56A27]'
+                    ? 'bg-[#588000] text-white border-[#588000] shadow-sm'
+                    : 'bg-white text-[#1F2B16] border-gray-200 hover:border-[#588000] hover:text-[#588000]'
                 }`}
               >
                 {state.stateName}
@@ -497,23 +497,23 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
             {visibleStates.map((state) => (
               <article
                 key={state.id}
-                className="bg-[#F3F5F7] rounded-2xl border border-gray-200 p-6 sm:p-7 flex flex-col justify-between space-y-5 hover:border-[#142B45]/40 transition-colors"
+                className="bg-[#F4F6F0] rounded-2xl border border-gray-200 p-6 sm:p-7 flex flex-col justify-between space-y-5 hover:border-[#1F2B16]/40 transition-colors"
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-3 border-b border-gray-200/80 pb-4">
                     <div className="space-y-1">
-                      <div className="text-[11px] font-bold uppercase tracking-widest text-[#E56A27] flex items-center gap-1.5">
+                      <div className="text-[11px] font-bold uppercase tracking-widest text-[#588000] flex items-center gap-1.5">
                         <MapPin className="w-3.5 h-3.5 shrink-0" />
                         <span>{state.stateName}</span>
                       </div>
-                      <h2 className="text-xl sm:text-2xl font-black text-[#142B45] leading-snug">
+                      <h2 className="text-xl sm:text-2xl font-black text-[#1F2B16] leading-snug">
                         <a
                           href={`/india/${state.id}`}
                           onClick={(e) => {
                             e.preventDefault();
                             onSelectLocation({ stateSlug: state.id });
                           }}
-                          className="hover:text-[#E56A27] transition-colors"
+                          className="hover:text-[#588000] transition-colors"
                         >
                           {state.heading}
                         </a>
@@ -525,7 +525,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
                         e.preventDefault();
                         onSelectLocation({ stateSlug: state.id });
                       }}
-                      className="text-xs font-bold text-[#142B45] hover:text-[#E56A27] bg-white border border-gray-200 hover:border-[#E56A27] px-2.5 py-1 rounded-md tabular-nums whitespace-nowrap shrink-0 transition-colors"
+                      className="text-xs font-bold text-[#1F2B16] hover:text-[#588000] bg-white border border-gray-200 hover:border-[#588000] px-2.5 py-1 rounded-md tabular-nums whitespace-nowrap shrink-0 transition-colors"
                     >
                       {state.cities.length} Cities
                     </a>
@@ -536,7 +536,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
                   </p>
 
                   <div className="space-y-2.5">
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#142B45]">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#1F2B16]">
                       Dedicated City Pages in {state.stateName}:
                     </div>
                     <ul
@@ -547,7 +547,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
                       {state.cities.map((city) => (
                         <li
                           key={`${state.id}-${city.slug}`}
-                          className="bg-white rounded-xl px-3.5 py-2.5 border border-gray-200/80 hover:border-[#E56A27]/60 transition-colors"
+                          className="bg-white rounded-xl px-3.5 py-2.5 border border-gray-200/80 hover:border-[#588000]/60 transition-colors"
                         >
                           <a
                             href={`/india/${state.id}/${city.slug}`}
@@ -558,15 +558,15 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
                             className="w-full text-left flex items-start justify-between gap-2.5 group"
                           >
                             <span className="flex items-start gap-2.5">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#E56A27] shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#588000] shrink-0 mt-0.5" />
                               <span className="text-xs leading-relaxed text-gray-600">
-                                <strong className="text-[#142B45] group-hover:text-[#E56A27] transition-colors font-bold">
+                                <strong className="text-[#1F2B16] group-hover:text-[#588000] transition-colors font-bold">
                                   {city.name}:
                                 </strong>{' '}
                                 {city.description}
                               </span>
                             </span>
-                            <ArrowRight className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#E56A27] shrink-0 mt-0.5 transition-colors" />
+                            <ArrowRight className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#588000] shrink-0 mt-0.5 transition-colors" />
                           </a>
                         </li>
                       ))}
@@ -577,7 +577,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
                 <div className="pt-4 border-t border-gray-200/80 flex flex-wrap items-center justify-between gap-3">
                   <button
                     onClick={() => onOpenInquiry(`Conveyor Components Enquiry – ${state.stateName}`)}
-                    className="text-xs font-semibold text-gray-600 hover:text-[#142B45] transition-colors"
+                    className="text-xs font-semibold text-gray-600 hover:text-[#1F2B16] transition-colors"
                   >
                     Quick Quote for {state.stateName}
                   </button>
@@ -587,7 +587,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
                       e.preventDefault();
                       onSelectLocation({ stateSlug: state.id });
                     }}
-                    className="text-xs font-bold text-[#E56A27] hover:text-[#142B45] flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                    className="text-xs font-bold text-[#588000] hover:text-[#1F2B16] flex items-center gap-1.5 whitespace-nowrap transition-colors"
                   >
                     <span>Open {state.stateName} Homepage</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -601,11 +601,11 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
 
       {/* Request a Quote for Industrial Conveyor Components Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#142B45] rounded-3xl p-8 sm:p-12 lg:p-16 text-white relative overflow-hidden shadow-2xl">
-          <div className="absolute right-0 top-0 bottom-0 w-1/2 opacity-10 bg-[radial-gradient(#E56A27_1.5px,transparent_1.5px)] [background-size:20px_20px]"></div>
+        <div className="bg-[#1F2B16] rounded-3xl p-8 sm:p-12 lg:p-16 text-white relative overflow-hidden shadow-2xl">
+          <div className="absolute right-0 top-0 bottom-0 w-1/2 opacity-15 bg-[radial-gradient(#A4D233_1.5px,transparent_1.5px)] [background-size:20px_20px]"></div>
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-5">
-              <div className="text-xs font-bold uppercase tracking-widest text-[#E56A27]">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#A4D233]">
                 Pan-India Quotation Desk · Sony Engineers
               </div>
               <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight text-balance">
@@ -615,16 +615,16 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
                 Looking for MS conveyor rollers, conveyor idlers, frames or pulleys for projects in Gujarat, Rajasthan, Odisha, Chhattisgarh, Maharashtra, Karnataka, Jharkhand, Madhya Pradesh, Andhra Pradesh or Telangana? Share your specifications, drawings and quantities with Sony Engineers for prompt industrial pricing.
               </p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1 text-sm font-semibold">
-                <a href="tel:+919426406311" className="flex items-center gap-2 text-white hover:text-[#E56A27] transition-colors whitespace-nowrap">
-                  <Phone className="w-4 h-4 text-[#E56A27] shrink-0" />
+                <a href="tel:+919426406311" className="flex items-center gap-2 text-white hover:text-[#A4D233] transition-colors whitespace-nowrap">
+                  <Phone className="w-4 h-4 text-[#A4D233] shrink-0" />
                   <span>+91 94264 06311</span>
                 </a>
-                <a href="mailto:sonyengineers11@gmail.com" className="flex items-center gap-2 text-white hover:text-[#E56A27] transition-colors whitespace-nowrap">
-                  <Mail className="w-4 h-4 text-[#E56A27] shrink-0" />
+                <a href="mailto:sonyengineers11@gmail.com" className="flex items-center gap-2 text-white hover:text-[#A4D233] transition-colors whitespace-nowrap">
+                  <Mail className="w-4 h-4 text-[#A4D233] shrink-0" />
                   <span>sonyengineers11@gmail.com</span>
                 </a>
                 <span className="flex items-center gap-2 text-gray-300">
-                  <MapPin className="w-4 h-4 text-[#E56A27] shrink-0" />
+                  <MapPin className="w-4 h-4 text-[#A4D233] shrink-0" />
                   <span>GIDC, V.U. Nagar, Anand, Gujarat, India</span>
                 </span>
               </div>
@@ -633,7 +633,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
             <div className="lg:col-span-4 flex flex-col gap-3">
               <button
                 onClick={() => onOpenInquiry()}
-                className="bg-[#E56A27] hover:bg-[#d05d1f] text-white px-7 py-3.5 rounded-xl font-bold text-base shadow-lg transition-all flex items-center justify-center gap-2 whitespace-nowrap"
+                className="bg-[#588000] hover:bg-[#466600] text-white px-7 py-3.5 rounded-xl font-bold text-base shadow-lg transition-all flex items-center justify-center gap-2 whitespace-nowrap"
               >
                 <span>Request a Quote</span>
                 <ArrowRight className="w-5 h-5" />
@@ -643,7 +643,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
                   href="tel:+919426406311"
                   className="bg-white/10 hover:bg-white/20 text-white border border-white/25 px-4 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 whitespace-nowrap"
                 >
-                  <Phone className="w-4 h-4 text-[#E56A27] shrink-0" />
+                  <Phone className="w-4 h-4 text-[#A4D233] shrink-0" />
                   <span>Call Now</span>
                 </a>
                 <a
