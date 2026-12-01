@@ -3,6 +3,7 @@ export type PageTab =
   | 'oman'
   | 'location'
   | 'export'
+  | 'seo-page'
   | 'about'
   | 'products'
   | 'why-us'
@@ -10,6 +11,42 @@ export type PageTab =
   | 'gallery'
   | 'inquiry'
   | 'contact';
+
+export type SeoPageKind = 'product' | 'industry';
+
+export interface SeoLandingPageData {
+  slug: string;
+  path: string;
+  aliases?: string[];
+  kind: SeoPageKind;
+  breadcrumbLabel: string;
+  seoTitle: string;
+  metaDescription: string;
+  keywords: string[];
+  h1: string;
+  heroEyebrow: string;
+  heroSubtitle: string;
+  heroImage: string;
+  introHeading: string;
+  introParagraphs: string[];
+  rangeHeading: string;
+  rangeItems: string[];
+  linkedCategory: ProductCategory;
+  linkedProductIds: string[];
+  materialsHeading: string;
+  materialsParagraphs: string[];
+  materialTags: string[];
+  applicationsHeading: string;
+  applications: string[];
+  whyChooseHeading: string;
+  whyChoosePoints: string[];
+  specs: { label: string; value: string }[];
+  faqs: { question: string; answer: string }[];
+  ctaHeading: string;
+  ctaDescription: string;
+  ctaButtonLabel: string;
+  inquirySubject: string;
+}
 
 export interface SelectedLocation {
   stateSlug: string;

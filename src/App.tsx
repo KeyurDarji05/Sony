@@ -6,6 +6,7 @@ import { HomeView } from './components/HomeView';
 import { OmanHomeView } from './components/OmanHomeView';
 import { LocationHomeView } from './components/LocationHomeView';
 import { InternationalExportView } from './components/InternationalExportView';
+import { SeoLandingView } from './components/SeoLandingView';
 import { AboutView } from './components/AboutView';
 import { ProductsView } from './components/ProductsView';
 import { WhyChooseUsView } from './components/WhyChooseUsView';
@@ -14,6 +15,8 @@ import { GalleryView } from './components/GalleryView';
 import { InquiryView } from './components/InquiryView';
 import { ContactView } from './components/ContactView';
 import { InquiryModal } from './components/InquiryModal';
+import { WhatsAppFloat } from './components/WhatsAppFloat';
+import { getSeoLandingPageBySlug } from './data/seoPagesData';
 import {
   applyPageSEO,
   getExportPath,
@@ -34,6 +37,9 @@ export default function App() {
   const [selectedExport, setSelectedExport] = useState<SelectedExportTarget | null>(
     initialRoute.exportTarget
   );
+  const [selectedSeoPageSlug, setSelectedSeoPageSlug] = useState<string | null>(
+    initialRoute.seoPageSlug
+  );
   const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
   const [preselectedProduct, setPreselectedProduct] = useState('');
 
@@ -41,22 +47,26 @@ export default function App() {
     tab: PageTab,
     category: 'all' | ProductCategory = 'all',
     location: SelectedLocation | null = null,
-    exportTarget: SelectedExportTarget | null = null
+    exportTarget: SelectedExportTarget | null = null,
+    seoPageSlug: string | null = null
   ) => {
     let targetPath = '/';
-    if (tab === 'location' && location) {
+    if (tab === 'seo-page' && seoPageSlug) {
+      const seoPage = getSeoLandingPageBySlug(seoPageSlug);
+      targetPath = seoPage ? seoPage.path : '/';
+    } else if (tab === 'location' && location) {
       targetPath = getLocationPath(location);
     } else if (tab === 'export' && exportTarget) {
       targetPath = getExportPath(exportTarget);
     } else if (tab === 'products' && category !== 'all') {
       targetPath = `/products/${category}`;
-    } else if (tab !== 'location' && tab !== 'export') {
+    } else if (tab !== 'location' && tab !== 'export' && tab !== 'seo-page') {
       targetPath = PAGE_SEO_MAP[tab].path;
     }
 
     if (window.location.pathname !== targetPath) {
       try {
-        window.history.pushState({ tab, category, location, exportTarget }, '', targetPath);
+        window.history.pushState({ tab, category, location, exportTarget, seoPageSlug }, '', targetPath);
       } catch {
         // Ignore history errors in restricted preview frames
       }
@@ -67,33 +77,46 @@ export default function App() {
     const nextCat = tab === 'products' ? selectedProductCategory : 'all';
     const nextLoc = tab === 'location' ? selectedLocation : null;
     const nextExp = tab === 'export' ? selectedExport || {} : null;
+    const nextSeo = tab === 'seo-page' ? selectedSeoPageSlug : null;
     setActiveTabState(tab);
     if (tab !== 'location') setSelectedLocation(null);
     if (tab !== 'export') setSelectedExport(null);
-    syncUrl(tab, nextCat, nextLoc, nextExp);
+    if (tab !== 'seo-page') setSelectedSeoPageSlug(null);
+    syncUrl(tab, nextCat, nextLoc, nextExp, nextSeo);
+  };
+
+  const handleSelectSeoPage = (slug: string) => {
+    setSelectedSeoPageSlug(slug);
+    setSelectedLocation(null);
+    setSelectedExport(null);
+    setActiveTabState('seo-page');
+    syncUrl('seo-page', 'all', null, null, slug);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectLocation = (location: SelectedLocation) => {
     setSelectedLocation(location);
     setSelectedExport(null);
+    setSelectedSeoPageSlug(null);
     setActiveTabState('location');
-    syncUrl('location', 'all', location, null);
+    syncUrl('location', 'all', location, null, null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectExport = (target: SelectedExportTarget) => {
+    setSelectedSeoPageSlug(null);
     if (target.regionSlug === 'middle-east' && target.countrySlug === 'oman') {
       setSelectedLocation(null);
       setSelectedExport(null);
       setActiveTabState('oman');
-      syncUrl('oman', 'all', null, null);
+      syncUrl('oman', 'all', null, null, null);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     setSelectedExport(target);
     setSelectedLocation(null);
     setActiveTabState('export');
-    syncUrl('export', 'all', null, target);
+    syncUrl('export', 'all', null, target, null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -104,14 +127,21 @@ export default function App() {
       setSelectedProductCategory(route.category);
       setSelectedLocation(route.location);
       setSelectedExport(route.exportTarget);
+      setSelectedSeoPageSlug(route.seoPageSlug);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   useEffect(() => {
-    applyPageSEO(activeTab, selectedProductCategory, selectedLocation, selectedExport);
-  }, [activeTab, selectedProductCategory, selectedLocation, selectedExport]);
+    applyPageSEO(
+      activeTab,
+      selectedProductCategory,
+      selectedLocation,
+      selectedExport,
+      selectedSeoPageSlug
+    );
+  }, [activeTab, selectedProductCategory, selectedLocation, selectedExport, selectedSeoPageSlug]);
 
   const handleOpenInquiry = (productName?: string) => {
     if (productName) {
@@ -126,10 +156,13 @@ export default function App() {
     setSelectedProductCategory(category);
     setSelectedLocation(null);
     setSelectedExport(null);
+    setSelectedSeoPageSlug(null);
     setActiveTabState('products');
-    syncUrl('products', category, null, null);
+    syncUrl('products', category, null, null, null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const activeSeoPage = selectedSeoPageSlug ? getSeoLandingPageBySlug(selectedSeoPageSlug) : undefined;
 
   return (
     <div className="min-h-screen bg-[#F4F6F0] text-gray-900 flex flex-col font-sans selection:bg-[#588000] selection:text-white">
@@ -176,6 +209,15 @@ export default function App() {
             onSelectProductCategory={handleSelectProductCategory}
           />
         )}
+        {activeTab === 'seo-page' && activeSeoPage && (
+          <SeoLandingView
+            page={activeSeoPage}
+            setActiveTab={setActiveTab}
+            onSelectSeoPage={handleSelectSeoPage}
+            onSelectProductCategory={handleSelectProductCategory}
+            onOpenInquiry={handleOpenInquiry}
+          />
+        )}
         {activeTab === 'about' && (
           <AboutView
             setActiveTab={setActiveTab}
@@ -188,7 +230,7 @@ export default function App() {
             initialCategory={selectedProductCategory}
             onCategoryChange={(cat) => {
               setSelectedProductCategory(cat);
-              syncUrl('products', cat, null, null);
+              syncUrl('products', cat, null, null, null);
             }}
           />
         )}
@@ -210,6 +252,7 @@ export default function App() {
         onSelectLocation={handleSelectLocation}
         onSelectExport={handleSelectExport}
         onSelectProductCategory={handleSelectProductCategory}
+        onSelectSeoPage={handleSelectSeoPage}
       />
 
       {/* Inquiry Modal */}
@@ -218,6 +261,9 @@ export default function App() {
         onClose={() => setInquiryModalOpen(false)}
         preselectedProduct={preselectedProduct}
       />
+
+      {/* Floating WhatsApp Button */}
+      <WhatsAppFloat />
     </div>
   );
 }

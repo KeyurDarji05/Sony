@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { PageTab, ProductCategory, SelectedLocation } from '../types';
 import { PRODUCTS_DATA, PRODUCT_CATEGORIES, INDUSTRIES_SERVED } from '../data/productsData';
 import { ALL_INDUSTRIES_LIST } from '../data/knowledgeData';
-import { INDIA_STATE_COVERAGE } from '../data/indiaLocationsData';
 import { ArrowRight, ShieldCheck, Users, CheckCircle2, Wrench, Package, Sparkles, Star, ChevronLeft, ChevronRight, MapPin, Phone, Mail, BookOpen, MessageCircle } from 'lucide-react';
 
 interface HomeViewProps {
@@ -12,7 +11,7 @@ interface HomeViewProps {
   onSelectProductCategory: (category: ProductCategory) => void;
 }
 
-export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocation, onOpenInquiry, onSelectProductCategory }) => {
+export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onOpenInquiry, onSelectProductCategory }) => {
   const heroSlides = [
     {
       image: '/src/assets/images/sony_engineers_factory_floor_1795670520128.jpg',
@@ -37,12 +36,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
   ];
 
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [selectedState, setSelectedState] = useState<string>('all');
-
-  const visibleStates =
-    selectedState === 'all'
-      ? INDIA_STATE_COVERAGE
-      : INDIA_STATE_COVERAGE.filter((state) => state.id === selectedState);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -439,162 +432,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, onSelectLocati
                 </button>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Pan-India State & City Coverage (10 Target States, 57 Industrial Cities) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="bg-white rounded-3xl shadow-sm border border-gray-200 p-8 sm:p-12 space-y-8">
-          <div className="max-w-4xl space-y-4">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#588000]">
-              Pan-India Industrial Supply · Manufactured in Anand, Gujarat
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#1F2B16] leading-tight text-balance">
-              Industrial Conveyor Roller Manufacturer Serving Major States and Cities in India
-            </h2>
-            <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
-              Sony Engineers is an established manufacturer and supplier of industrial conveyor rollers, conveyor idlers, frames and pulleys, based in Anand, Gujarat. Established in 2000, we cater to industrial requirements from different parts of India across mining, cement, quarrying, stone crushing, coal handling, steel, power and other bulk material handling sectors.
-            </p>
-            <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
-              We welcome enquiries from industrial buyers, plant operators, OEMs, EPC contractors and procurement teams across the following 10 states and industrial cities.
-            </p>
-          </div>
-
-          {/* Interactive State Filter Tabs — Default shows All 10 States for full SEO DOM visibility */}
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-200">
-            <button
-              onClick={() => setSelectedState('all')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 border ${
-                selectedState === 'all'
-                  ? 'bg-[#1F2B16] text-white border-[#1F2B16] shadow-sm'
-                  : 'bg-[#F4F6F0] text-[#1F2B16] border-gray-200 hover:border-[#588000] hover:text-[#588000]'
-              }`}
-            >
-              All 10 States (57 Cities)
-            </button>
-            {INDIA_STATE_COVERAGE.map((state) => (
-              <button
-                key={state.id}
-                onClick={() => setSelectedState(state.id)}
-                className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 border ${
-                  selectedState === state.id
-                    ? 'bg-[#588000] text-white border-[#588000] shadow-sm'
-                    : 'bg-white text-[#1F2B16] border-gray-200 hover:border-[#588000] hover:text-[#588000]'
-                }`}
-              >
-                {state.stateName}
-              </button>
-            ))}
-          </div>
-
-          {/* 10 State Cards — Even 2-Column Grid (5 balanced rows, zero orphans) */}
-          <div
-            className={`grid gap-6 ${
-              visibleStates.length === 1 ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-2'
-            }`}
-          >
-            {visibleStates.map((state) => (
-              <article
-                key={state.id}
-                className="bg-[#F4F6F0] rounded-2xl border border-gray-200 p-6 sm:p-7 flex flex-col justify-between space-y-5 hover:border-[#1F2B16]/40 transition-colors"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-start justify-between gap-3 border-b border-gray-200/80 pb-4">
-                    <div className="space-y-1">
-                      <div className="text-[11px] font-bold uppercase tracking-widest text-[#588000] flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 shrink-0" />
-                        <span>{state.stateName}</span>
-                      </div>
-                      <h2 className="text-xl sm:text-2xl font-black text-[#1F2B16] leading-snug">
-                        <a
-                          href={`/india/${state.id}`}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            onSelectLocation({ stateSlug: state.id });
-                          }}
-                          className="hover:text-[#588000] transition-colors"
-                        >
-                          {state.heading}
-                        </a>
-                      </h2>
-                    </div>
-                    <a
-                      href={`/india/${state.id}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onSelectLocation({ stateSlug: state.id });
-                      }}
-                      className="text-xs font-bold text-[#1F2B16] hover:text-[#588000] bg-white border border-gray-200 hover:border-[#588000] px-2.5 py-1 rounded-md tabular-nums whitespace-nowrap shrink-0 transition-colors"
-                    >
-                      {state.cities.length} Cities
-                    </a>
-                  </div>
-
-                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                    {state.intro}
-                  </p>
-
-                  <div className="space-y-2.5">
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#1F2B16]">
-                      Dedicated City Pages in {state.stateName}:
-                    </div>
-                    <ul
-                      className={`grid gap-2 ${
-                        visibleStates.length === 1 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'
-                      }`}
-                    >
-                      {state.cities.map((city) => (
-                        <li
-                          key={`${state.id}-${city.slug}`}
-                          className="bg-white rounded-xl px-3.5 py-2.5 border border-gray-200/80 hover:border-[#588000]/60 transition-colors"
-                        >
-                          <a
-                            href={`/india/${state.id}/${city.slug}`}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              onSelectLocation({ stateSlug: state.id, citySlug: city.slug });
-                            }}
-                            className="w-full text-left flex items-start justify-between gap-2.5 group"
-                          >
-                            <span className="flex items-start gap-2.5">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#588000] shrink-0 mt-0.5" />
-                              <span className="text-xs leading-relaxed text-gray-600">
-                                <strong className="text-[#1F2B16] group-hover:text-[#588000] transition-colors font-bold">
-                                  {city.name}:
-                                </strong>{' '}
-                                {city.description}
-                              </span>
-                            </span>
-                            <ArrowRight className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#588000] shrink-0 mt-0.5 transition-colors" />
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-gray-200/80 flex flex-wrap items-center justify-between gap-3">
-                  <button
-                    onClick={() => onOpenInquiry(`Conveyor Components Enquiry – ${state.stateName}`)}
-                    className="text-xs font-semibold text-gray-600 hover:text-[#1F2B16] transition-colors"
-                  >
-                    Quick Quote for {state.stateName}
-                  </button>
-                  <a
-                    href={`/india/${state.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onSelectLocation({ stateSlug: state.id });
-                    }}
-                    className="text-xs font-bold text-[#588000] hover:text-[#1F2B16] flex items-center gap-1.5 whitespace-nowrap transition-colors"
-                  >
-                    <span>Open {state.stateName} Homepage</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </article>
-            ))}
           </div>
         </div>
       </section>

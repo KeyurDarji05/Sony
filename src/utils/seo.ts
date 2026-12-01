@@ -14,6 +14,9 @@ import {
   getMarketsByRegion,
   UAE_EMIRATES,
 } from '../data/internationalLocationsData';
+import { getSeoLandingPageBySlug } from '../data/seoPagesData';
+
+export const SITE_CANONICAL_ORIGIN = 'https://sonyengineers.com';
 
 export interface PageSEOConfig {
   title: string;
@@ -27,16 +30,17 @@ export interface ParsedRoute {
   category: 'all' | ProductCategory;
   location: SelectedLocation | null;
   exportTarget: SelectedExportTarget | null;
+  seoPageSlug: string | null;
 }
 
-export const PAGE_SEO_MAP: Record<Exclude<PageTab, 'location' | 'export'>, PageSEOConfig> = {
+export const PAGE_SEO_MAP: Record<Exclude<PageTab, 'location' | 'export' | 'seo-page'>, PageSEOConfig> = {
   home: {
-    title: 'MS Conveyor Roller & Conveyor Idler Manufacturer in India | Sony Engineers',
+    title: 'Conveyor Roller Manufacturer in India | Sony Engineers',
     description:
-      'Sony Engineers is a manufacturer and supplier of MS conveyor rollers, conveyor idlers, frames and pulleys in India. Established in 2000. Contact us for quotations.',
+      'Sony Engineers manufactures industrial conveyor rollers, idlers, pulleys and material handling components in India. Explore custom-engineered solutions and request a quotation.',
     path: '/',
     keywords:
-      'Conveyor Roller Manufacturer in India, MS Conveyor Roller Manufacturer in India, Conveyor Idler Manufacturer in India, Conveyor Pulley Manufacturer in India, Conveyor Roller Manufacturer in Gujarat',
+      'Conveyor Roller Manufacturer in India, Industrial Conveyor Roller Manufacturer, Conveyor Idler Manufacturer, Conveyor Pulley Manufacturer, Material Handling Equipment Manufacturer',
   },
   oman: {
     title: 'Conveyor Roller & Idler Supplier in Oman & Middle East | Sony Engineers',
@@ -228,12 +232,57 @@ export function getExportSEOConfig(target: SelectedExportTarget): PageSEOConfig 
 export function getTabFromPath(pathname: string): ParsedRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
 
+  // 1. Dedicated SEO Product & Industry Landing Pages (/products/conveyor-rollers, /industries/mining, etc.)
+  const matchedSeoPage = getSeoLandingPageBySlug(clean);
+  if (matchedSeoPage) {
+    return {
+      tab: 'seo-page',
+      category: 'all',
+      location: null,
+      exportTarget: null,
+      seoPageSlug: matchedSeoPage.slug,
+    };
+  }
+
+  // 2. /locations/* structure (/locations/india, /locations/uae, /locations/oman, /locations/saudi-arabia)
+  if (clean.startsWith('/locations/')) {
+    const locSlug = clean.replace(/^\/locations\//, '').toLowerCase();
+    if (locSlug === 'india') {
+      return { tab: 'home', category: 'all', location: null, exportTarget: null, seoPageSlug: null };
+    }
+    if (locSlug === 'oman') {
+      return { tab: 'oman', category: 'all', location: null, exportTarget: null, seoPageSlug: null };
+    }
+    if (locSlug === 'uae') {
+      return {
+        tab: 'export',
+        category: 'all',
+        location: null,
+        exportTarget: { regionSlug: 'uae-emirates' },
+        seoPageSlug: null,
+      };
+    }
+    const matchedExportLoc = getExportMarketByAnySlug(locSlug);
+    if (matchedExportLoc) {
+      return {
+        tab: 'export',
+        category: 'all',
+        location: null,
+        exportTarget:
+          matchedExportLoc.regionId === 'uae-emirates'
+            ? { regionSlug: 'uae-emirates', emirateSlug: matchedExportLoc.slug }
+            : { regionSlug: matchedExportLoc.regionId, countrySlug: matchedExportLoc.slug },
+        seoPageSlug: null,
+      };
+    }
+  }
+
   if (clean === '/oman') {
-    return { tab: 'oman', category: 'all', location: null, exportTarget: null };
+    return { tab: 'oman', category: 'all', location: null, exportTarget: null, seoPageSlug: null };
   }
 
   if (clean === '/export') {
-    return { tab: 'export', category: 'all', location: null, exportTarget: {} };
+    return { tab: 'export', category: 'all', location: null, exportTarget: {}, seoPageSlug: null };
   }
 
   // Check if clean path matches any international market slug directly under root (e.g. /qatar, /chile, /abu-dhabi)
@@ -247,6 +296,7 @@ export function getTabFromPath(pathname: string): ParsedRoute {
           category: 'all',
           location: null,
           exportTarget: { regionSlug: 'uae-emirates', emirateSlug: matchedMarket.slug },
+          seoPageSlug: null,
         };
       }
       return {
@@ -254,6 +304,7 @@ export function getTabFromPath(pathname: string): ParsedRoute {
         category: 'all',
         location: null,
         exportTarget: { regionSlug: matchedMarket.regionId, countrySlug: matchedMarket.slug },
+        seoPageSlug: null,
       };
     }
 
@@ -264,6 +315,7 @@ export function getTabFromPath(pathname: string): ParsedRoute {
         category: 'all',
         location: null,
         exportTarget: { regionSlug: slugCandidate as InternationalRegionId },
+        seoPageSlug: null,
       };
     }
 
@@ -275,6 +327,7 @@ export function getTabFromPath(pathname: string): ParsedRoute {
         category: 'all',
         location: { stateSlug: directState.id },
         exportTarget: null,
+        seoPageSlug: null,
       };
     }
     for (const st of INDIA_STATE_COVERAGE) {
@@ -285,6 +338,7 @@ export function getTabFromPath(pathname: string): ParsedRoute {
           category: 'all',
           location: { stateSlug: st.id, citySlug: matchedCity.slug },
           exportTarget: null,
+          seoPageSlug: null,
         };
       }
     }
@@ -303,6 +357,7 @@ export function getTabFromPath(pathname: string): ParsedRoute {
           category: 'all',
           location: null,
           exportTarget: { regionSlug: 'uae-emirates', emirateSlug: seg2 },
+          seoPageSlug: null,
         };
       }
       return {
@@ -310,6 +365,7 @@ export function getTabFromPath(pathname: string): ParsedRoute {
         category: 'all',
         location: null,
         exportTarget: { regionSlug: 'uae-emirates' },
+        seoPageSlug: null,
       };
     }
 
@@ -317,7 +373,7 @@ export function getTabFromPath(pathname: string): ParsedRoute {
     if (seg1 && validRegions.includes(seg1 as InternationalRegionId)) {
       const regionSlug = seg1 as InternationalRegionId;
       if (regionSlug === 'middle-east' && seg2 === 'oman') {
-        return { tab: 'oman', category: 'all', location: null, exportTarget: null };
+        return { tab: 'oman', category: 'all', location: null, exportTarget: null, seoPageSlug: null };
       }
       if (seg2 && getExportMarket(regionSlug, seg2)) {
         return {
@@ -325,6 +381,7 @@ export function getTabFromPath(pathname: string): ParsedRoute {
           category: 'all',
           location: null,
           exportTarget: { regionSlug, countrySlug: seg2 },
+          seoPageSlug: null,
         };
       }
       return {
@@ -332,6 +389,7 @@ export function getTabFromPath(pathname: string): ParsedRoute {
         category: 'all',
         location: null,
         exportTarget: { regionSlug },
+        seoPageSlug: null,
       };
     }
   }
@@ -347,6 +405,7 @@ export function getTabFromPath(pathname: string): ParsedRoute {
           category: 'all',
           location: { stateSlug, citySlug },
           exportTarget: null,
+          seoPageSlug: null,
         };
       }
       return {
@@ -354,27 +413,28 @@ export function getTabFromPath(pathname: string): ParsedRoute {
         category: 'all',
         location: { stateSlug },
         exportTarget: null,
+        seoPageSlug: null,
       };
     }
   }
 
-  if (clean === '/about-us') return { tab: 'about', category: 'all', location: null, exportTarget: null };
-  if (clean === '/why-choose-us') return { tab: 'why-us', category: 'all', location: null, exportTarget: null };
-  if (clean === '/knowledge-centre') return { tab: 'knowledge', category: 'all', location: null, exportTarget: null };
-  if (clean === '/gallery') return { tab: 'gallery', category: 'all', location: null, exportTarget: null };
-  if (clean === '/inquiry') return { tab: 'inquiry', category: 'all', location: null, exportTarget: null };
-  if (clean === '/contact-us') return { tab: 'contact', category: 'all', location: null, exportTarget: null };
+  if (clean === '/about-us') return { tab: 'about', category: 'all', location: null, exportTarget: null, seoPageSlug: null };
+  if (clean === '/why-choose-us') return { tab: 'why-us', category: 'all', location: null, exportTarget: null, seoPageSlug: null };
+  if (clean === '/knowledge-centre') return { tab: 'knowledge', category: 'all', location: null, exportTarget: null, seoPageSlug: null };
+  if (clean === '/gallery') return { tab: 'gallery', category: 'all', location: null, exportTarget: null, seoPageSlug: null };
+  if (clean === '/inquiry') return { tab: 'inquiry', category: 'all', location: null, exportTarget: null, seoPageSlug: null };
+  if (clean === '/contact-us') return { tab: 'contact', category: 'all', location: null, exportTarget: null, seoPageSlug: null };
 
   if (clean.startsWith('/products')) {
     const parts = clean.split('/');
     const maybeCat = parts[2] as ProductCategory | undefined;
     if (maybeCat && PRODUCT_CATEGORIES.some((c) => c.id === maybeCat)) {
-      return { tab: 'products', category: maybeCat, location: null, exportTarget: null };
+      return { tab: 'products', category: maybeCat, location: null, exportTarget: null, seoPageSlug: null };
     }
-    return { tab: 'products', category: 'all', location: null, exportTarget: null };
+    return { tab: 'products', category: 'all', location: null, exportTarget: null, seoPageSlug: null };
   }
 
-  return { tab: 'home', category: 'all', location: null, exportTarget: null };
+  return { tab: 'home', category: 'all', location: null, exportTarget: null, seoPageSlug: null };
 }
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -406,12 +466,13 @@ const PROVIDER_ORG = {
 function updateRegionalJsonLd(
   tab: PageTab,
   location: SelectedLocation | null,
-  exportTarget: SelectedExportTarget | null
+  exportTarget: SelectedExportTarget | null,
+  seoPageSlug: string | null = null
 ) {
   const scriptId = 'sony-engineers-regional-jsonld';
   let script = document.getElementById(scriptId) as HTMLScriptElement | null;
 
-  if (tab !== 'oman' && tab !== 'location' && tab !== 'export') {
+  if (tab !== 'oman' && tab !== 'location' && tab !== 'export' && tab !== 'seo-page') {
     if (script) script.remove();
     return;
   }
@@ -421,6 +482,62 @@ function updateRegionalJsonLd(
     script.id = scriptId;
     script.type = 'application/ld+json';
     document.head.appendChild(script);
+  }
+
+  if (tab === 'seo-page' && seoPageSlug) {
+    const page = getSeoLandingPageBySlug(seoPageSlug);
+    if (!page) return;
+    const origin = window.location.origin;
+    const breadcrumbItems = [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+      ...(page.kind === 'product'
+        ? [{ '@type': 'ListItem', position: 2, name: 'Products', item: `${origin}/products` }]
+        : [{ '@type': 'ListItem', position: 2, name: 'Industries', item: `${origin}/` }]),
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: page.breadcrumbLabel,
+        item: `${origin}${page.path}`,
+      },
+    ];
+
+    const primaryNode = {
+      '@type': 'Service',
+      name: page.kind === 'product' ? `${page.breadcrumbLabel} Manufacturing` : page.h1,
+      serviceType:
+        page.kind === 'product'
+          ? 'Industrial Conveyor Component Manufacturing'
+          : 'Industrial Material Handling Solutions',
+      description: page.metaDescription,
+      image: `${origin}${page.heroImage}`,
+      provider: PROVIDER_ORG,
+      areaServed: 'India & International Markets',
+      category: 'Industrial Material Handling Equipment',
+      url: `${origin}${page.path}`,
+    };
+
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        primaryNode,
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: breadcrumbItems,
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: page.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        },
+      ],
+    });
+    return;
   }
 
   if (tab === 'oman') {
@@ -584,16 +701,27 @@ export function applyPageSEO(
   tab: PageTab,
   productCategory: 'all' | ProductCategory = 'all',
   location: SelectedLocation | null = null,
-  exportTarget: SelectedExportTarget | null = null
+  exportTarget: SelectedExportTarget | null = null,
+  seoPageSlug: string | null = null
 ) {
   let config: PageSEOConfig;
 
-  if (tab === 'location' && location) {
+  if (tab === 'seo-page' && seoPageSlug) {
+    const seoPage = getSeoLandingPageBySlug(seoPageSlug);
+    config = seoPage
+      ? {
+          title: seoPage.seoTitle,
+          description: seoPage.metaDescription,
+          path: seoPage.path,
+          keywords: seoPage.keywords.join(', '),
+        }
+      : PAGE_SEO_MAP.home;
+  } else if (tab === 'location' && location) {
     config = getLocationSEOConfig(location);
   } else if (tab === 'export' && exportTarget) {
     config = getExportSEOConfig(exportTarget);
   } else {
-    config = PAGE_SEO_MAP[tab === 'location' || tab === 'export' ? 'home' : tab];
+    config = PAGE_SEO_MAP[tab === 'location' || tab === 'export' || tab === 'seo-page' ? 'home' : tab];
   }
 
   if (tab === 'products' && productCategory !== 'all') {
@@ -609,6 +737,7 @@ export function applyPageSEO(
 
   document.title = config.title;
   upsertMeta('name', 'description', config.description);
+  upsertMeta('name', 'robots', 'index, follow, max-image-preview:large');
   if (config.keywords) {
     upsertMeta('name', 'keywords', config.keywords);
   }
@@ -628,5 +757,5 @@ export function applyPageSEO(
   }
   link.setAttribute('href', canonicalUrl);
 
-  updateRegionalJsonLd(tab, location, exportTarget);
+  updateRegionalJsonLd(tab, location, exportTarget, seoPageSlug);
 }

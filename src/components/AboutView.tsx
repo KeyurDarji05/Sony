@@ -1,6 +1,6 @@
 import React from 'react';
 import { PageTab } from '../types';
-import { Award, Target, Compass, CheckCircle2, Users, Wrench } from 'lucide-react';
+import { Target, Compass, CheckCircle2, Users, Wrench } from 'lucide-react';
 
 interface AboutViewProps {
   setActiveTab: (tab: PageTab) => void;
@@ -32,7 +32,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ setActiveTab, onOpenInquir
       {/* Header Banner */}
       <section className="bg-[#1F2B16] text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <div className="text-xs font-bold uppercase tracking-widest text-[#588000]">
+          <div className="text-xs font-bold uppercase tracking-widest text-[#A4D233]">
             Established in 2000 · Believe in Quality
           </div>
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-balance">
@@ -44,19 +44,42 @@ export const AboutView: React.FC<AboutViewProps> = ({ setActiveTab, onOpenInquir
         </div>
       </section>
 
-      {/* Story & Particulars */}
+      {/* Founder Portrait, Story & Particulars */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-3xl shadow-sm border border-gray-200 p-8 sm:p-12 lg:p-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-6 space-y-5">
+        <div className="bg-white rounded-3xl shadow-sm border border-gray-200 p-8 sm:p-12 lg:p-14 space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Proprietor Portrait */}
+            <div className="lg:col-span-5">
+              <div className="max-w-sm mx-auto lg:max-w-none bg-[#F4F6F0] rounded-2xl p-3 border border-gray-200 shadow-sm">
+                <div className="aspect-[3/4] rounded-xl overflow-hidden bg-gray-100">
+                  <img
+                    src="/assets/aistudio/WhatsApp-Image-2024-10-30-at-13.18.14_22e91c37-768x1024_fc2a53db.jpg"
+                    alt="Mr. Majidkhan Pathan – Proprietor & Founder of Sony Engineers"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div className="pt-4 pb-2 px-2 text-center space-y-1">
+                  <h3 className="text-xl font-black text-[#1F2B16]">Mr. Majidkhan Pathan</h3>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#588000]">
+                    Founder &amp; Proprietor · B.E. Mechanical
+                  </p>
+                  <p className="text-xs text-gray-600">
+                    Leading Sony Engineers since 2000 · Anand, Gujarat
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Company Profile Story */}
+            <div className="lg:col-span-7 space-y-5">
               <div className="text-xs font-bold uppercase tracking-widest text-[#588000]">
-                Company Profile
+                Company Profile &amp; Leadership
               </div>
               <h2 className="text-3xl sm:text-4xl font-black text-[#1F2B16] leading-tight">
                 Believe in Quality – Since 2000
               </h2>
               <p className="text-gray-600 text-base leading-relaxed">
-                Sony Engineers was established in 2000 by <strong>Mr. Majidkhan Pathan</strong>, a Bachelor of Mechanical Engineering with professional experience in industrial production and manufacturing operations.
+                Sony Engineers was established in 2000 by <strong>Mr. Majidkhan Pathan</strong>, a Bachelor of Mechanical Engineering with extensive hands-on experience in industrial production and manufacturing operations.
               </p>
               <p className="text-gray-600 text-base leading-relaxed">
                 Based in GIDC, V.U. Nagar, Anand, Gujarat, Sony Engineers is engaged in manufacturing, supplying and trading industrial conveyor components and material handling equipment.
@@ -64,32 +87,6 @@ export const AboutView: React.FC<AboutViewProps> = ({ setActiveTab, onOpenInquir
               <p className="text-gray-600 text-base leading-relaxed">
                 We specialize in conveyor rollers, mild steel rollers, conveyor idlers, conveyor frames, industrial pulleys, gearboxes and conveyor accessories. With more than two decades of business experience, we understand the importance of product quality, engineering requirements, manufacturing consistency and customer satisfaction.
               </p>
-            </div>
-
-            <div className="lg:col-span-6 bg-[#F4F6F0] p-8 rounded-2xl border border-gray-200 space-y-5">
-              <h3 className="text-xl font-bold text-[#1F2B16] border-b border-gray-300 pb-3 flex items-center gap-2">
-                <Award className="w-5 h-5 text-[#588000]" /> Company Particulars
-              </h3>
-              <div className="space-y-3 text-sm">
-                {[
-                  { label: 'Company Name', value: 'Sony Engineers' },
-                  { label: 'Proprietor', value: 'Mr. Majidkhan Pathan (B.E. Mechanical)' },
-                  { label: 'Year of Establishment', value: '2000 (25+ Years Experience)' },
-                  { label: 'Business Type', value: 'Manufacturer, Wholesale Supplier & Trader' },
-                  { label: 'Legal Status', value: 'Proprietorship Firm' },
-                  { label: 'Industry', value: 'Industrial Conveyor & Material Handling Equipment' },
-                  { label: 'Location', value: 'GIDC, V.U. Nagar, Anand – 388121, Gujarat' },
-                  { label: 'Brand Tagline', value: 'Believe in Quality' },
-                ].map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="grid grid-cols-1 sm:grid-cols-2 gap-1 py-2 border-b border-gray-200 last:border-0"
-                  >
-                    <span className="font-bold text-gray-700">{item.label}:</span>
-                    <span className="text-[#1F2B16] font-semibold">{item.value}</span>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </div>
@@ -126,7 +123,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ setActiveTab, onOpenInquir
       {/* One Source Complete Responsibility */}
       <section className="bg-[#1F2B16] text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <div className="text-xs font-bold uppercase tracking-widest text-[#588000]">
+          <div className="text-xs font-bold uppercase tracking-widest text-[#A4D233]">
             Our Team &amp; Commitment
           </div>
           <h2 className="text-3xl sm:text-4xl font-black">One Source. Complete Responsibility.</h2>
